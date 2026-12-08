@@ -30,7 +30,7 @@
 {/snippet}
 
 <div class="space-y-4">
-	<div class="grid grid-cols-2 gap-3 sm:grid-cols-6">
+	<div class="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-6">
 		<StatCard label="Total" value={data.totalWorks} />
 		<StatCard label="WoS" value={data.wosCount} variant="blue" />
 		<StatCard label="Scopus" value={data.scopusCount} variant="gold" />
@@ -39,7 +39,7 @@
 		<StatCard label="Investigación" value={data.researchCount} />
 	</div>
 
-	<div class="overflow-hidden rounded-xl border border-corp-gray/20 bg-white">
+	<div>
 		<StatsSection
 			title="Tendencia anual de publicaciones"
 			icon={ChartBar}

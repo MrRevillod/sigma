@@ -60,7 +60,7 @@
 			caption,
 			total: scopeTotal,
 			segments: [
-				{ label: "Sus publicaciones", value: Math.max(0, theirs), color: "#C9A500" },
+				{ label: "Sus publicaciones", value: Math.max(0, theirs), color: "#8A6D00" },
 				{ label: "Otras", value: Math.max(0, scopeTotal - theirs), color: "#0075B4" },
 			],
 		})
@@ -85,7 +85,7 @@
 
 <div class="space-y-4">
 	<div class="flex flex-wrap items-end justify-between gap-3">
-		<h2 class="text-lg font-semibold text-corp-blue">Estadísticas del académico</h2>
+		<h2 class="font-serif text-[22px] leading-none text-ink">Estadísticas del académico</h2>
 		<YearRange
 			bind:yearFrom
 			bind:yearTo
@@ -98,20 +98,16 @@
 	</div>
 
 	{#if query.isPending}
-		<div
-			class="flex items-center justify-center rounded-xl border border-corp-gray/20 bg-white py-12"
-		>
-			<Loader class="size-5 animate-spin text-corp-gray" />
+		<div class="flex items-center justify-center border-y border-line py-12">
+			<Loader class="size-5 animate-spin text-muted" />
 		</div>
 	{:else if query.isError}
-		<div
-			class="flex flex-col items-center rounded-xl border border-corp-gray/20 bg-white py-12 text-center"
-		>
+		<div class="flex flex-col items-center border-y border-line py-12 text-center">
 			<CircleAlert class="size-6 text-red-500" />
-			<p class="mt-2 text-sm text-corp-gray">Error al cargar las estadísticas.</p>
+			<p class="mt-2 text-sm text-muted">Error al cargar las estadísticas.</p>
 		</div>
 	{:else}
-		<div class="overflow-hidden rounded-xl border border-corp-gray/20 bg-white">
+		<div>
 			<StatsSection
 				title="Líneas de investigación"
 				icon={ChartBar}
@@ -121,7 +117,7 @@
 				description="Distribución de las publicaciones del académico por línea de investigación."
 			>
 				{#if lines.length === 0}
-					<p class="py-6 text-center text-sm text-corp-gray">
+					<p class="py-6 text-center text-sm text-muted">
 						Sin líneas de investigación asignadas en el rango seleccionado.
 					</p>
 				{:else}
@@ -138,25 +134,21 @@
 									<div class="mb-1 flex items-center justify-between gap-3">
 										<span class="flex min-w-0 items-center gap-2">
 											<span
-												class="shrink-0 rounded bg-corp-blue/10 px-1.5 py-0.5 text-[10px] font-bold text-corp-blue"
+												class="shrink-0 text-[11px] font-medium tracking-[0.08em] uppercase text-corp-blue"
 											>
 												{acronymOf(line.name)}
 											</span>
-											<span
-												class="truncate text-sm font-medium text-corp-ink"
-											>
+											<span class="truncate text-sm text-ink">
 												{line.name}
 											</span>
 										</span>
-										<span class="shrink-0 text-xs text-corp-gray tabular-nums"
+										<span class="shrink-0 text-xs text-muted tabular-nums"
 											>{line.count} · {pct}%</span
 										>
 									</div>
-									<div
-										class="mt-3 relative h-2.5 min-w-0 overflow-hidden rounded-sm bg-corp-gray/10"
-									>
+									<div class="mt-3 relative h-1 min-w-0 overflow-hidden bg-line">
 										<div
-											class="absolute inset-y-0 left-0 rounded-sm bg-corp-blue"
+											class="absolute inset-y-0 left-0 bg-corp-blue"
 											style="width:{w}%"
 										></div>
 									</div>
@@ -189,20 +181,20 @@
 				description="Contribución del académico respecto a su facultad, departamento y línea."
 			>
 				{#if impactDonuts.length === 0}
-					<p class="py-6 text-center text-sm text-corp-gray">Sin datos para mostrar.</p>
+					<p class="py-6 text-center text-sm text-muted">Sin datos para mostrar.</p>
 				{:else}
 					<div class="grid grid-cols-1 gap-8 md:grid-cols-3">
 						{#each impactDonuts as d (d.caption)}
 							<div class="flex flex-col items-center gap-2">
-								<p class="text-center text-sm font-medium text-corp-ink">
+								<p
+									class="text-center text-[11px] font-medium tracking-[0.14em] uppercase text-muted"
+								>
 									{d.caption}
 								</p>
 								{#if d.total > 0}
 									<DonutChart segments={d.segments} total={d.total} />
 								{:else}
-									<p class="py-6 text-xs text-corp-gray">
-										Sin datos en el rango.
-									</p>
+									<p class="py-6 text-xs text-muted">Sin datos en el rango.</p>
 								{/if}
 							</div>
 						{/each}

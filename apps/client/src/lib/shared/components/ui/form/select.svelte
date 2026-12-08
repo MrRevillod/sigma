@@ -89,22 +89,23 @@
 		{disabled}
 	>
 		<SelectPrimitive.Trigger
-			class="inline-flex h-10 w-full items-center rounded-lg border bg-white px-3 text-sm text-[#1A1A1A] outline-none transition-colors data-placeholder:text-corp-gray/50 {errors
+			aria-label={label ? `${label}: ${displayText}` : undefined}
+			class="inline-flex h-9 w-full items-center rounded-sm border bg-paper px-3 text-sm text-ink outline-none transition-colors data-placeholder:text-muted {errors
 				? 'border-red-500'
-				: 'border-corp-gray/20 focus:border-corp-blue/50 focus:ring-2 focus:ring-corp-blue/10'}"
+				: 'border-line focus:border-corp-blue focus:ring-2 focus:ring-corp-blue/10'}"
 		>
 			<span class="flex-1 truncate text-left">{displayText}</span>
-			<ChevronDown class="ml-auto size-4 shrink-0 text-corp-gray/60" />
+			<ChevronDown class="ml-auto size-4 shrink-0 text-muted" />
 		</SelectPrimitive.Trigger>
 		<SelectPrimitive.Portal>
 			<SelectPrimitive.Content
-				class="z-50 max-h-64 w-(--bits-select-anchor-width) min-w-32 overflow-hidden rounded-xl border border-corp-gray/20 bg-white p-1 shadow-lg"
+				class="z-50 max-h-64 w-(--bits-select-anchor-width) min-w-32 overflow-hidden rounded-sm border border-line bg-paper p-1 shadow-lg"
 				sideOffset={4}
 			>
 				<SelectPrimitive.Viewport>
 					{#each options as item (item.value)}
 						<SelectPrimitive.Item
-							class="flex h-9 w-full cursor-pointer select-none items-center rounded-lg px-3 py-2 text-sm text-[#1A1A1A] outline-none transition-colors data-highlighted:bg-corp-blue/5 data-state-checked:bg-corp-blue/10 data-disabled:cursor-not-allowed data-disabled:opacity-40"
+							class="flex h-9 w-full cursor-pointer select-none items-center rounded-sm px-3 py-2 text-sm text-ink outline-none transition-colors data-highlighted:bg-paper-deep data-state-checked:bg-paper-deep data-disabled:cursor-not-allowed data-disabled:opacity-40"
 							value={item.value}
 							label={item.label}
 							disabled={item.disabled}

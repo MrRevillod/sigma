@@ -1,16 +1,14 @@
 <script lang="ts">
-	import type { Work } from "$works/entity"
 	import type { Academic } from "$academics/entity"
 
 	import { useWorksByAcademicQuery } from "$works/queries"
 	import { useResearchLinesQuery } from "$research/classification/queries"
 	import { CircleAlert, BookOpen, Loader } from "@lucide/svelte"
-	import { goto } from "$app/navigation"
 
 	import Label from "$shared/components/ui/label.svelte"
 	import Select from "$shared/components/ui/select.svelte"
 	import YearRange from "$shared/components/ui/year-range.svelte"
-	import WorksTable from "./works-table.svelte"
+	import PublicationLedger from "$catalog/components/publication-ledger.svelte"
 	import SyncWorksButton from "./sync-works-button.svelte"
 	import type { JournalKind } from "../value-objects/journal-kind.value"
 
@@ -56,20 +54,42 @@
 
 	const worksQuery = useWorksByAcademicQuery(() => academic.id, worksParams)
 
-	function openWork(work: Work) {
-		void goto(`/works/${work.id}`)
-	}
+	const works = $derived(worksQuery.data ?? [])
+	let shown = $state(10)
+	const visibleWorks = $derived(works.slice(0, shown))
+
+	$effect(() => {
+		void yearFrom
+		void yearTo
+		void researchLineId
+		void journalKind
+		shown = 10
+	})
 </script>
 
-<section class="rounded-xl border border-corp-gray/20 bg-white p-6">
-	<div class="mb-4 flex flex-row gap-2 justify-between">
-		<div class="space-y-2.5">
+<section class="border-t border-line pt-6">
+	<div
+		class="mb-5 grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,2fr)_auto] md:items-end"
+	>
+		<div class="space-y-1.5">
 			<Label>Línea de investigación</Label>
-			<Select items={researchLineItems} bind:value={researchLineId} class="min-w-40" />
+			<Select
+				items={researchLineItems}
+				bind:value={researchLineId}
+				ariaLabel="Línea de investigación"
+				placeholder="Todas las líneas"
+				class="w-full"
+			/>
 		</div>
-		<div class="space-y-2.5">
+		<div class="space-y-1.5">
 			<Label>Indexación</Label>
-			<Select items={journalKindItems} bind:value={journalKind} class="min-w-52" />
+			<Select
+				items={journalKindItems}
+				bind:value={journalKind}
+				ariaLabel="Indexación"
+				placeholder="Todas"
+				class="w-full"
+			/>
 		</div>
 		<YearRange
 			bind:yearFrom
@@ -79,11 +99,10 @@
 			placeholderFrom="DESDE"
 			placeholderTo="HASTA"
 			minYear={1900}
-			class="min-w-72"
+			class="w-full"
 		/>
 		{#if !readonly}
-			<div class="space-y-2.5 mt-5">
-				<Label>{null}</Label>
+			<div class="flex md:justify-end">
 				<SyncWorksButton academicId={academic.id} orcid={academic.orcid ?? null} />
 			</div>
 		{/if}
@@ -91,25 +110,23 @@
 
 	{#if worksQuery.isPending}
 		<div class="flex items-center justify-center py-8">
-			<Loader class="size-5 animate-spin text-corp-gray" />
+			<Loader class="size-5 animate-spin text-muted" />
 		</div>
 	{:else if worksQuery.isError}
 		<div class="flex flex-col items-center py-8 text-center">
 			<CircleAlert class="size-6 text-red-500" />
-			<p class="mt-2 text-sm text-corp-gray">Error al cargar las publicaciones.</p>
+			<p class="mt-2 text-sm text-muted">Error al cargar las publicaciones.</p>
 		</div>
-	{:else if !worksQuery.data || worksQuery.data.length === 0}
+	{:else if works.length === 0}
 		<div class="flex flex-col items-center py-10 text-center">
-			<div class="mb-3 flex size-12 items-center justify-center rounded-full bg-corp-blue/5">
-				<BookOpen class="size-5 text-corp-blue/60" />
-			</div>
+			<BookOpen class="mb-3 size-6 text-muted" />
 			{#if readonly}
-				<p class="text-sm text-[#1A1A1A]">
+				<p class="text-sm text-ink">
 					Este académico no tiene publicaciones disponibles para mostrar.
 				</p>
 			{:else}
-				<p class="text-sm text-[#1A1A1A]">No hay publicaciones sincronizadas.</p>
-				<p class="mt-1 max-w-sm text-xs text-corp-gray">
+				<p class="text-sm text-ink">No hay publicaciones sincronizadas.</p>
+				<p class="mt-1 max-w-sm text-xs text-muted">
 					{#if academic.orcid}
 						Usa el botón "Sincronizar Publicaciones" para importar las publicaciones de
 						este académico.
@@ -121,6 +138,17 @@
 			{/if}
 		</div>
 	{:else}
-		<WorksTable works={worksQuery.data} onRowClick={openWork} pageSize={7} />
+		<PublicationLedger works={visibleWorks} />
+		{#if shown < works.length}
+			<div class="flex justify-center border-t border-line py-6">
+				<button
+					type="button"
+					class="text-[13px] text-corp-blue underline decoration-corp-blue/30 underline-offset-4 transition hover:decoration-corp-blue"
+					onclick={() => (shown += 10)}
+				>
+					Mostrar más publicaciones
+				</button>
+			</div>
+		{/if}
 	{/if}
 </section>

@@ -10,6 +10,7 @@
 	import { useMutation, queryClient } from "$shared/http/tanstack"
 	import { createUserDTOSchema, updateUserDTOSchema } from "$users/dtos"
 
+	import Button from "$lib/shared/components/ui/button.svelte"
 	import Dialog from "$lib/shared/components/ui/dialog.svelte"
 	import TextInput from "$lib/shared/components/ui/form/text-input.svelte"
 
@@ -132,7 +133,7 @@
 						{#snippet rightIcon()}
 							<button
 								type="button"
-								class="flex size-8 items-center justify-center text-corp-gray transition-colors hover:text-corp-ink"
+								class="flex size-8 items-center justify-center text-muted transition-colors hover:text-ink"
 								aria-label={showPassword
 									? "Ocultar contraseña"
 									: "Mostrar contraseña"}
@@ -151,33 +152,24 @@
 			</Field>
 		</div>
 
-		<div class="flex items-center justify-between gap-2 border-t border-corp-gray/20 pt-4 mt-4">
+		<div class="mt-4 flex items-center justify-between gap-2 border-t border-line pt-4">
 			{#if user && onDelete}
-				<button
+				<Button
+					variant="ghost"
 					type="button"
-					class="rounded-lg px-3 py-2 text-sm font-medium text-red-600 transition-colors hover:bg-red-50"
+					class="text-red-600 hover:bg-paper-deep hover:text-red-700"
 					onclick={() => onDelete(user)}
 				>
 					Eliminar usuario
-				</button>
+				</Button>
 			{:else}
 				<span></span>
 			{/if}
 			<div class="flex gap-2">
-				<button
-					type="button"
-					class="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-corp-gray/20 bg-white px-4 py-2 text-sm font-medium text-corp-gray outline-none transition-colors hover:bg-corp-gray/5 hover:text-[#1A1A1A] focus-visible:ring-2 focus-visible:ring-corp-gray/20 active:scale-[0.96] disabled:pointer-events-none disabled:opacity-50"
-					onclick={onClose}
-				>
-					Cancelar
-				</button>
-				<button
-					type="submit"
-					disabled={pending}
-					class="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-corp-blue px-4 py-2 text-sm font-medium text-white outline-none transition-colors hover:bg-corp-blue/90 focus-visible:ring-2 focus-visible:ring-corp-blue/30 active:scale-[0.96] disabled:pointer-events-none disabled:opacity-50"
-				>
+				<Button variant="secondary" type="button" onclick={onClose}>Cancelar</Button>
+				<Button type="submit" disabled={pending}>
 					{pending ? "Guardando..." : "Guardar"}
-				</button>
+				</Button>
 			</div>
 		</div>
 	</Form>

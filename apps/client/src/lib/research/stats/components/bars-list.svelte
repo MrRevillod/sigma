@@ -15,12 +15,12 @@
 </script>
 
 {#if items.length === 0}
-	<p class="py-8 text-center text-sm text-corp-gray">Sin datos para mostrar.</p>
+	<p class="py-8 text-center text-sm text-muted">Sin datos para mostrar.</p>
 {:else}
-	<div class="space-y-2.5">
+	<div class="divide-y divide-line">
 		{#each items as item (item.name)}
 			{@const w = Math.max((item.total / max) * 100, 2)}
-			<div class="rounded-lg px-3 py-2 transition-colors hover:bg-corp-blue/4">
+			<div class="py-3 first:pt-0">
 				<div class="flex items-center justify-between gap-3">
 					<span class="flex min-w-0 items-center gap-2">
 						{#if item.color}
@@ -29,29 +29,27 @@
 								style="background:{item.color}"
 							></span>
 						{/if}
-						<span class="min-w-0 truncate text-sm font-medium text-corp-ink">
+						<span class="min-w-0 truncate text-sm text-ink">
 							{item.name}
 						</span>
 					</span>
 					{#if item.id && hrefFor}
 						<a
 							href={hrefFor(item.id)}
-							class="flex shrink-0 items-center gap-1 text-xs font-medium text-corp-blue transition-colors hover:text-corp-blue/80 hover:underline"
+							class="flex shrink-0 items-center gap-1 text-[11px] text-muted underline decoration-line underline-offset-2 transition hover:text-ink hover:decoration-ink"
 						>
 							Ver estadísticas <ArrowRight class="size-3" />
 						</a>
 					{/if}
 				</div>
-				<div class="mt-1.5 flex items-center gap-2">
-					<div
-						class="relative h-2.5 min-w-0 flex-1 overflow-hidden rounded-sm bg-corp-gray/10"
-					>
+				<div class="mt-2 flex items-center gap-2">
+					<div class="relative h-1 min-w-0 flex-1 overflow-hidden bg-line">
 						<div
-							class="absolute inset-y-0 left-0 rounded-sm"
+							class="absolute inset-y-0 left-0"
 							style="background:{item.color ?? '#0075B4'};width:{w}%"
 						></div>
 					</div>
-					<span class="text-sm font-semibold text-corp-ink tabular-nums">
+					<span class="text-sm text-ink tabular-nums">
 						{item.total}
 					</span>
 				</div>

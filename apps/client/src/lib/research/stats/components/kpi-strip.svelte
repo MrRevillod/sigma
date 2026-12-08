@@ -7,31 +7,26 @@
 	}
 
 	let { total, wos, scopus, unindexed }: Props = $props()
+
+	const items = $derived([
+		{ value: total, label: "Total publicaciones", tone: "text-ink" },
+		{ value: wos, label: "WoS", tone: "text-corp-blue" },
+		{ value: scopus, label: "Scopus", tone: "text-gold-ink" },
+		{ value: unindexed, label: "Sin indexar", tone: "text-muted" },
+	])
 </script>
 
-<div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
-	<div class="rounded-xl border border-corp-gray/20 bg-white p-5">
-		<p class="text-[11px] font-medium uppercase tracking-wider text-corp-gray">
-			Total publicaciones
-		</p>
-		<p class="mt-2 text-[28px] font-semibold leading-none text-corp-ink tabular-nums">
-			{total}
-		</p>
-	</div>
-	<div class="rounded-xl border border-corp-blue/30 bg-corp-blue/5 p-5">
-		<p class="text-[11px] font-medium uppercase tracking-wider text-corp-gray">WoS</p>
-		<p class="mt-2 text-[28px] font-semibold leading-none text-corp-blue tabular-nums">{wos}</p>
-	</div>
-	<div class="rounded-xl border border-corp-yellow/30 bg-corp-yellow/5 p-5">
-		<p class="text-[11px] font-medium uppercase tracking-wider text-corp-gray">Scopus</p>
-		<p class="mt-2 text-[28px] font-semibold leading-none text-corp-gold tabular-nums">
-			{scopus}
-		</p>
-	</div>
-	<div class="rounded-xl border border-corp-gray/20 bg-white p-5">
-		<p class="text-[11px] font-medium uppercase tracking-wider text-corp-gray">Sin indexar</p>
-		<p class="mt-2 text-[28px] font-semibold leading-none text-corp-gray tabular-nums">
-			{unindexed}
-		</p>
-	</div>
-</div>
+<section class="grid grid-cols-2 gap-y-6 border-y border-line py-6 sm:grid-cols-4">
+	{#each items as item (item.label)}
+		<div
+			class="flex flex-col gap-1 sm:border-l sm:border-line sm:pl-6 sm:first:border-l-0 sm:first:pl-0"
+		>
+			<span class="font-medium text-[32px] leading-none tabular-nums {item.tone}">
+				{item.value}
+			</span>
+			<span class="text-[11px] font-medium tracking-[0.14em] uppercase text-muted">
+				{item.label}
+			</span>
+		</div>
+	{/each}
+</section>

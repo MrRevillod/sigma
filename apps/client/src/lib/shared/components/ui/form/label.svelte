@@ -15,12 +15,12 @@
 {#if label}
 	<svelte:element
 		this={element}
-		class="inline-block text-xs font-medium tracking-wide uppercase text-corp-gray"
+		class="inline-block text-[11px] font-medium tracking-[0.14em] uppercase text-muted"
 		for={element === "label" ? name : undefined}
 	>
 		{label}
 		{#if hint}
-			<span class="ml-1 text-[10px] font-normal normal-case text-corp-gray/50">{hint}</span>
+			<span class="ml-1 text-[11px] font-normal normal-case text-muted">{hint}</span>
 		{/if}
 		{#if required}
 			<span class="ml-0.5 text-red-500">*</span>

@@ -1,6 +1,6 @@
 import type { ScopeSeries } from "$stats/dtos"
 
-export const SCOPE_PALETTE = ["#0075B4", "#C9A500", "#0F9D8F", "#7C3AED", "#EA580C", "#0EA5E9"]
+export const SCOPE_PALETTE = ["#0075B4", "#8A6D00", "#5F5D57", "#1A1A1A"]
 
 export type ColoredScopeSeries = ScopeSeries & { color: string }
 

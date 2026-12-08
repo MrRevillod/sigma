@@ -103,7 +103,7 @@
 	<div class="flex items-center gap-2">
 		<button
 			type="button"
-			class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-corp-gray/20 text-corp-gray transition-colors hover:border-corp-blue/50 hover:text-corp-blue disabled:cursor-not-allowed disabled:opacity-40"
+			class="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-line text-muted transition-colors hover:border-corp-blue hover:text-corp-blue disabled:cursor-not-allowed disabled:opacity-40"
 			onclick={() => adjust(-step)}
 			disabled={min !== undefined && parse(lastGood) <= min}
 			aria-label="Disminuir"
@@ -118,8 +118,10 @@
 			type="text"
 			inputmode="decimal"
 			class={[
-				"h-10 w-full min-w-0 flex-1 rounded-lg border bg-white px-3 text-center text-sm text-[#1A1A1A] outline-none transition-colors placeholder:text-corp-gray/50",
-				errors ? "border-red-500" : "border-corp-gray/20 focus:border-corp-blue/50",
+				"h-9 w-full min-w-0 flex-1 rounded-sm border bg-paper px-3 text-center text-sm text-ink outline-none transition-colors placeholder:text-muted",
+				errors
+					? "border-red-500"
+					: "border-line focus:border-corp-blue focus:ring-2 focus:ring-corp-blue/10",
 			]}
 			{value}
 			{required}
@@ -131,7 +133,7 @@
 
 		<button
 			type="button"
-			class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-corp-gray/20 text-corp-gray transition-colors hover:border-corp-blue/50 hover:text-corp-blue disabled:cursor-not-allowed disabled:opacity-40"
+			class="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-line text-muted transition-colors hover:border-corp-blue hover:text-corp-blue disabled:cursor-not-allowed disabled:opacity-40"
 			onclick={() => adjust(step)}
 			disabled={max !== undefined && parse(lastGood) >= max}
 			aria-label="Aumentar"

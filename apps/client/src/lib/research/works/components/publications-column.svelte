@@ -14,54 +14,48 @@
 	const worksQuery = useWorksByAcademicQuery(() => academicId)
 </script>
 
-<div
-	class="flex h-full flex-col overflow-hidden rounded-xl border border-corp-gray/20 bg-white lg:sticky lg:top-8 lg:max-h-[calc(100dvh-7rem)]"
->
-	<div class="flex shrink-0 items-center gap-2 border-b border-corp-gray/10 px-4 py-3">
-		<BookOpen class="size-4 text-corp-blue" />
-		<span class="text-xs font-semibold tracking-widest uppercase text-corp-blue">
+<div class="flex flex-col border-y border-line">
+	<div class="flex shrink-0 items-baseline justify-between gap-2 border-b border-line py-3">
+		<span class="flex items-center gap-2 font-serif text-[17px] leading-none text-ink">
+			<BookOpen class="size-3.5 shrink-0 text-muted" />
 			Publicaciones
 		</span>
 		{#if worksQuery.data}
-			<span
-				class="rounded-full bg-corp-gray/10 px-2 py-0.5 text-[11px] font-semibold tracking-wide text-corp-gray tabular-nums"
-			>
-				{worksQuery.data.length}
-			</span>
+			<span class="text-[11px] text-muted tabular-nums">{worksQuery.data.length}</span>
 		{/if}
 	</div>
 
-	<div class="min-h-0 flex-1 overflow-y-auto p-2">
+	<div>
 		{#if worksQuery.isPending}
 			<div class="flex justify-center py-10">
-				<Loader class="size-5 animate-spin text-corp-gray" />
+				<Loader class="size-5 animate-spin text-muted" />
 			</div>
 		{:else if worksQuery.isError}
 			<div class="flex flex-col items-center px-4 py-10 text-center">
 				<CircleAlert class="size-6 text-red-500" />
-				<p class="mt-2 text-sm text-corp-gray">Error al cargar las publicaciones.</p>
+				<p class="mt-2 text-sm text-muted">Error al cargar las publicaciones.</p>
 			</div>
 		{:else if !worksQuery.data || worksQuery.data.length === 0}
 			<div class="flex flex-col items-center px-4 py-10 text-center">
-				<p class="text-sm text-corp-gray">No se encontraron publicaciones para editar.</p>
+				<p class="text-sm text-muted">No se encontraron publicaciones para editar.</p>
 			</div>
 		{:else}
-			<div class="space-y-1.5">
+			<div>
 				{#each worksQuery.data as work (work.id)}
 					<button
 						type="button"
 						onclick={() => onSelect(work.id)}
 						aria-pressed={selectedWorkId === work.id}
-						class="w-full rounded-lg border px-3 py-2.5 text-left transition-colors active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-corp-blue/30 {selectedWorkId ===
+						class="w-full border-b border-line px-1 py-3 text-left transition-colors last:border-b-0 focus-visible:ring-2 focus-visible:ring-corp-blue/30 {selectedWorkId ===
 						work.id
-							? 'border-corp-blue/40 bg-corp-blue/5'
-							: 'border-transparent hover:bg-corp-gray/5'}"
+							? 'bg-paper-deep'
+							: 'hover:bg-paper-deep/60'}"
 					>
-						<p class="line-clamp-2 text-[13px] leading-snug font-medium text-[#1A1A1A]">
+						<p class="line-clamp-2 text-[13px] leading-snug text-ink">
 							{work.title}
 						</p>
 						{#if work.publicationYear}
-							<p class="mt-1 text-xs text-corp-gray tabular-nums">
+							<p class="mt-1 text-[11px] text-muted tabular-nums">
 								{work.publicationYear}
 							</p>
 						{/if}

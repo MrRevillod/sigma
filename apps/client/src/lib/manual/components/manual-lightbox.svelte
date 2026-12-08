@@ -160,7 +160,7 @@
 		{alt}
 		draggable="false"
 		style={`transform: translate(${offsetX}px, ${offsetY}px) scale(${scale})`}
-		class="relative z-10 max-h-[85vh] max-w-[90vw] touch-none select-none rounded-lg bg-white/5 shadow-2xl {dragging
+		class="relative z-10 max-h-[85%] max-w-[90%] touch-none select-none rounded-sm bg-paper/5 shadow-2xl {dragging
 			? ''
 			: 'transition-transform duration-150 ease-out'} {scale > 1
 			? dragging
@@ -173,7 +173,7 @@
 		<button
 			type="button"
 			aria-label="Alejar"
-			class="flex size-9 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 disabled:opacity-40"
+			class="flex size-9 items-center justify-center rounded-sm bg-paper/10 text-white transition-colors hover:bg-paper/20 disabled:opacity-40"
 			disabled={scale <= MIN_SCALE}
 			onclick={() => zoomTo(scale - STEP)}
 		>
@@ -182,7 +182,7 @@
 		<button
 			type="button"
 			aria-label="Acercar"
-			class="flex size-9 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 disabled:opacity-40"
+			class="flex size-9 items-center justify-center rounded-sm bg-paper/10 text-white transition-colors hover:bg-paper/20 disabled:opacity-40"
 			disabled={scale >= MAX_SCALE}
 			onclick={() => zoomTo(scale + STEP)}
 		>
@@ -191,7 +191,7 @@
 		<button
 			type="button"
 			aria-label="Restablecer zoom"
-			class="flex size-9 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 disabled:opacity-40"
+			class="flex size-9 items-center justify-center rounded-sm bg-paper/10 text-white transition-colors hover:bg-paper/20 disabled:opacity-40"
 			disabled={scale <= MIN_SCALE && offsetX === 0 && offsetY === 0}
 			onclick={reset}
 		>
@@ -201,7 +201,7 @@
 			bind:this={closeButtonEl}
 			type="button"
 			aria-label="Cerrar"
-			class="flex size-9 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
+			class="flex size-9 items-center justify-center rounded-sm bg-paper/10 text-white transition-colors hover:bg-paper/20"
 			onclick={onclose}
 		>
 			<X class="size-4" />
@@ -209,7 +209,7 @@
 	</div>
 
 	<p
-		class="pointer-events-none absolute bottom-4 left-1/2 z-20 -translate-x-1/2 rounded-full bg-black/50 px-3 py-1 text-xs text-white/80"
+		class="pointer-events-none absolute bottom-4 left-1/2 z-20 -translate-x-1/2 rounded-sm bg-black/50 px-3 py-1 text-xs text-white/80"
 	>
 		Rueda o doble clic para ampliar · Arrastra para mover · Esc para cerrar
 	</p>

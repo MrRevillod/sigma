@@ -79,31 +79,35 @@
 	}))
 </script>
 
-<div class="mx-auto flex h-full max-w-7xl flex-col overflow-y-auto px-4 py-8 sm:px-6 lg:px-8">
+<div class="mx-auto max-w-6xl px-6 py-8">
 	{#if !token}
 		<div class="flex flex-1 flex-col items-center justify-center text-center">
 			<CircleAlert class="size-10 text-red-500" />
-			<h1 class="mt-4 text-lg font-semibold text-[#1A1A1A]">Enlace inválido o expirado</h1>
-			<p class="mt-2 text-sm text-corp-gray">Enlace inválido: no se encontró el token.</p>
+			<h1 class="mt-4 font-serif text-[26px] leading-tight text-ink">
+				Enlace inválido o expirado
+			</h1>
+			<p class="mt-2 text-sm text-muted">Enlace inválido: no se encontró el token.</p>
 		</div>
 	{:else if tokenQuery.isPending}
 		<div class="flex flex-1 items-center justify-center">
-			<Loader class="size-6 animate-spin text-corp-gray" />
+			<Loader class="size-6 animate-spin text-muted" />
 		</div>
 	{:else if tokenQuery.isError}
 		<div class="flex flex-1 flex-col items-center justify-center text-center">
 			<CircleAlert class="size-10 text-red-500" />
-			<h1 class="mt-4 text-lg font-semibold text-[#1A1A1A]">Enlace inválido o expirado</h1>
-			<p class="mt-2 text-sm text-corp-gray">
+			<h1 class="mt-4 font-serif text-[26px] leading-tight text-ink">
+				Enlace inválido o expirado
+			</h1>
+			<p class="mt-2 text-sm text-muted">
 				El enlace de actualización ha expirado o es inválido. Solicita un nuevo enlace desde
 				tu perfil académico.
 			</p>
 		</div>
 	{:else if updateMutation.isSuccess}
 		<div class="flex flex-1 flex-col items-center justify-center text-center">
-			<CircleCheck class="size-10 text-green-500" />
-			<h1 class="mt-4 text-lg font-semibold text-[#1A1A1A]">Perfil actualizado</h1>
-			<p class="mt-2 text-sm text-corp-gray">Tus datos se han actualizado correctamente.</p>
+			<CircleCheck class="size-10 text-green-600" />
+			<h1 class="mt-4 font-serif text-[26px] leading-tight text-ink">Perfil actualizado</h1>
+			<p class="mt-2 text-sm text-muted">Tus datos se han actualizado correctamente.</p>
 			<Button
 				variant="primary"
 				class="mt-6"
@@ -127,11 +131,13 @@
 			{/key}
 		{:else}
 			<div
-				class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-corp-gray/20 bg-white px-5 py-4"
+				class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4"
 			>
 				<div class="min-w-0">
-					<h1 class="text-lg font-semibold text-[#1A1A1A]">Edición de perfil</h1>
-					<p class="mt-0.5 truncate text-sm text-corp-gray">
+					<h1 class="font-serif text-[26px] leading-tight text-ink sm:text-[30px]">
+						Edición de perfil
+					</h1>
+					<p class="mt-1 truncate text-sm text-muted">
 						{acad.names}
 						{acad.paternalSurname}
 						{acad.maternalSurname} · {acad.email}
@@ -153,13 +159,13 @@
 				</Button>
 			</div>
 
-			<p class="mb-4 text-xs text-corp-gray">
+			<p class="mb-4 text-xs text-muted">
 				Tus cambios en publicaciones se guardan al instante. Guarda el perfil al final para
 				no perder el enlace de edición.
 			</p>
 
 			<div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
-				<div class="min-w-0 rounded-xl border border-corp-gray/20 bg-white p-6">
+				<div class="min-w-0 border-y border-line py-6">
 					<Form
 						of={form}
 						onsubmit={(output) => updateMutation.mutate(output as SelfUpdateDTO)}
@@ -203,12 +209,12 @@
 
 							<div>
 								<p
-									class="mb-1.5 text-xs font-medium tracking-wide uppercase text-corp-gray"
+									class="mb-1.5 text-[11px] font-medium tracking-[0.14em] uppercase text-muted"
 								>
 									Correo electrónico
 								</p>
 								<p
-									class="h-10 rounded-lg border border-corp-gray/20 bg-corp-gray/5 px-3 text-sm leading-10 text-corp-gray/60"
+									class="h-9 rounded-sm border border-line bg-paper-deep px-3 text-sm leading-9 text-muted"
 								>
 									{acad.email}
 								</p>
@@ -277,7 +283,7 @@
 							</div>
 						</div>
 
-						<div class="mt-8 flex justify-end gap-3 border-t border-corp-gray/20 pt-5">
+						<div class="mt-8 flex justify-end gap-3 border-t border-line pt-5">
 							<Button
 								variant="secondary"
 								onclick={() => goto(`/public/academics/${acad.id}`)}

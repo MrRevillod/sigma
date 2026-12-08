@@ -34,15 +34,15 @@
 	}))
 </script>
 
-<div class="flex h-full items-center justify-center px-4 py-8">
-	<section class="w-full max-w-md rounded-xl border border-corp-gray/20 bg-white px-6 py-8">
+<div class="flex min-h-[60vh] items-center justify-center px-4 py-12">
+	<section class="w-full max-w-md border-y border-line bg-paper px-6 py-8">
 		{#if !token || resetMutation.isError}
 			<div class="flex flex-col items-center text-center">
 				<CircleAlert class="size-10 text-red-500" />
-				<h1 class="mt-4 text-lg font-semibold text-[#1A1A1A]">
+				<h1 class="mt-4 font-serif text-[26px] leading-tight text-ink">
 					Enlace inválido o expirado
 				</h1>
-				<p class="mt-2 text-sm text-corp-gray">
+				<p class="mt-2 text-sm text-muted">
 					El enlace de recuperación ha expirado o ya fue utilizado. Solicita uno nuevo
 					para continuar.
 				</p>
@@ -75,7 +75,7 @@
 								{#snippet rightIcon()}
 									<button
 										type="button"
-										class="flex items-center justify-center size-8 text-corp-gray/50 transition-colors hover:text-corp-gray"
+										class="flex size-8 items-center justify-center text-muted transition-colors hover:text-ink"
 										onclick={() => (showPassword = !showPassword)}
 										tabindex={-1}
 									>

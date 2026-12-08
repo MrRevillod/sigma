@@ -150,8 +150,8 @@
 <Dialog bind:open title="Editar académico" class="max-w-4xl">
 	<Form of={form} onsubmit={(output) => updateAcademic.mutate(output)}>
 		<div class="grid gap-6">
-			<section class="grid gap-4">
-				<h3 class="text-xs font-semibold tracking-widest text-corp-blue uppercase">
+			<section class="grid gap-4 border-b border-line pb-6">
+				<h3 class="text-[11px] font-medium tracking-[0.14em] uppercase text-muted">
 					Datos personales
 				</h3>
 				<div class="grid grid-cols-2 gap-4 md:grid-cols-3">
@@ -255,8 +255,8 @@
 				</div>
 			</section>
 
-			<section class="grid gap-4">
-				<h3 class="text-xs font-semibold tracking-widest text-corp-blue uppercase">
+			<section class="grid gap-4 border-b border-line pb-6">
+				<h3 class="text-[11px] font-medium tracking-[0.14em] uppercase text-muted">
 					Información laboral
 				</h3>
 				<div class="grid grid-cols-2 gap-4 md:grid-cols-3">
@@ -326,7 +326,7 @@
 			</section>
 
 			<section class="grid gap-4">
-				<h3 class="text-xs font-semibold tracking-widest text-corp-blue uppercase">
+				<h3 class="text-[11px] font-medium tracking-[0.14em] uppercase text-muted">
 					Categorización académica
 				</h3>
 				<div class="grid grid-cols-2 gap-4 md:grid-cols-3">

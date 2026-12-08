@@ -41,20 +41,22 @@
 	})
 </script>
 
-<article class="w-full">
-	<header class="mb-4 border-b border-corp-gray/20 pb-6">
+<article class="mx-auto w-full max-w-[68ch]">
+	<header class="mb-6 border-b border-line pb-6">
 		<div
-			class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-corp-blue"
+			class="flex items-center gap-2 text-[11px] font-medium tracking-[0.14em] uppercase text-muted"
 		>
-			<entry.chapter.icon class="size-4" />
+			<entry.chapter.icon class="size-3.5" />
 			<span>
 				{entry.chapter.page
 					? "Manual de administración"
 					: `Manual de administración · ${entry.chapter.title}`}
 			</span>
 		</div>
-		<h1 class="mt-3 text-2xl font-semibold text-corp-ink">{entry.page.title}</h1>
-		<p class="mt-2 text-sm text-corp-gray">{entry.page.description}</p>
+		<h1 class="mt-3 font-serif text-[26px] leading-tight text-ink sm:text-[30px]">
+			{entry.page.title}
+		</h1>
+		<p class="mt-2 text-sm text-muted">{entry.page.description}</p>
 	</header>
 
 	<div bind:this={contentEl} class="manual-content">{@html html}</div>
@@ -65,21 +67,21 @@
 
 	{#if previous || next}
 		<nav
-			class="mt-12 flex items-stretch justify-between gap-4 border-t border-corp-gray/20 pt-6"
+			class="mt-12 flex items-stretch justify-between gap-6 border-t border-line pt-6"
 			aria-label="Navegación entre páginas"
 		>
 			{#if previous}
 				<a
 					href={previous.href}
-					class="group flex max-w-[48%] flex-col items-start rounded-lg border border-corp-gray/20 px-4 py-3 text-left transition-colors hover:border-corp-blue/40 hover:bg-corp-blue/5"
+					class="group flex max-w-[48%] flex-col items-start text-left transition-colors"
 				>
 					<span
-						class="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-corp-gray"
+						class="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.14em] uppercase text-muted"
 					>
 						<ArrowLeft class="size-3.5" />
 						Anterior
 					</span>
-					<span class="mt-1 text-sm font-medium text-corp-ink group-hover:text-corp-blue">
+					<span class="mt-1 text-sm text-ink group-hover:text-corp-blue">
 						{previous.page.title}
 					</span>
 				</a>
@@ -90,15 +92,15 @@
 			{#if next}
 				<a
 					href={next.href}
-					class="group flex max-w-[48%] flex-col items-end rounded-lg border border-corp-gray/20 px-4 py-3 text-right transition-colors hover:border-corp-blue/40 hover:bg-corp-blue/5"
+					class="group flex max-w-[48%] flex-col items-end text-right transition-colors"
 				>
 					<span
-						class="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-corp-gray"
+						class="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.14em] uppercase text-muted"
 					>
 						Siguiente
 						<ArrowRight class="size-3.5" />
 					</span>
-					<span class="mt-1 text-sm font-medium text-corp-ink group-hover:text-corp-blue">
+					<span class="mt-1 text-sm text-ink group-hover:text-corp-blue">
 						{next.page.title}
 					</span>
 				</a>

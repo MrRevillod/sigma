@@ -3,13 +3,13 @@
 	import { tv, type VariantProps } from "tailwind-variants"
 
 	const badgeVariants = tv({
-		base: "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold tracking-wide",
+		base: "inline-flex items-center rounded-sm px-2 py-0.5 text-[11px] font-medium tracking-[0.08em] uppercase",
 		variants: {
 			variant: {
-				base: "bg-corp-blue/10 text-corp-blue",
+				base: "bg-corp-blue/10 text-corp-blue-deep",
 				advanced: "bg-corp-yellow/15 text-[#7A6400]",
-				doctor: "bg-corp-gold/15 text-[#8a7200]",
-				default: "bg-corp-gray/10 text-corp-gray",
+				doctor: "bg-corp-gold/15 text-[#6E5A00]",
+				default: "border border-line bg-paper-deep text-muted",
 			},
 		},
 		defaultVariants: {

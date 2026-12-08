@@ -56,7 +56,7 @@
 
 <div>
 	{#if series.length === 0 || allYears.length === 0}
-		<p class="py-8 text-center text-sm text-corp-gray">Sin datos para mostrar.</p>
+		<p class="py-8 text-center text-sm text-muted">Sin datos para mostrar.</p>
 	{:else}
 		<LineChart
 			data={wideData}
@@ -72,8 +72,19 @@
 			points={true}
 			props={{
 				tooltip: { header: { format: "none" } },
-				xAxis: { ticks: allYears.length, format: (d: number) => String(d) },
-				yAxis: { ticks: yTicks, format: (d: number) => String(d) },
+				xAxis: {
+					ticks: allYears.length,
+					format: (d: number) => String(d),
+					stroke: "#E7E5E0",
+					fill: "#5F5D57",
+				},
+				yAxis: {
+					ticks: yTicks,
+					format: (d: number) => String(d),
+					stroke: "#E7E5E0",
+					fill: "#5F5D57",
+					grid: { stroke: "#E7E5E0", strokeWidth: 1 },
+				},
 			}}
 		/>
 	{/if}

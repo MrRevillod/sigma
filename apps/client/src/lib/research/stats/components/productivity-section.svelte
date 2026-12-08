@@ -38,7 +38,7 @@
 {#snippet productivityInfoAction()}
 	<button
 		type="button"
-		class="flex size-10 shrink-0 items-center justify-center rounded-lg text-corp-gray transition-colors hover:bg-corp-gray/5 hover:text-corp-ink"
+		class="flex size-9 shrink-0 items-center justify-center rounded-sm text-muted transition-colors hover:bg-paper-deep hover:text-ink"
 		title="Cómo se calcula este indicador"
 		aria-label="Cómo se calcula este indicador"
 		onclick={() => (showProductivityInfo = true)}

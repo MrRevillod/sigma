@@ -24,17 +24,20 @@
 	}
 </script>
 
-<nav class="flex flex-col gap-0.5 lg:w-52" aria-label="Secciones del manual">
+<nav
+	class="flex flex-col border-t border-line lg:w-52 lg:border-t-0 lg:border-r lg:pr-6"
+	aria-label="Secciones del manual"
+>
 	{#each MANUAL_CHAPTERS as chapter (chapter.slug)}
 		{#if chapter.page}
 			<a
 				href="{MANUAL_BASE_PATH}/{chapter.slug}"
 				aria-current={isChapterActive(chapter.slug) ? "page" : undefined}
-				class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors {isChapterActive(
+				class="flex items-center gap-2.5 border-b border-line py-2.5 text-sm transition-colors {isChapterActive(
 					chapter.slug,
 				)
-					? 'bg-corp-blue/10 text-corp-blue'
-					: 'text-corp-gray hover:bg-corp-gray/5 hover:text-corp-ink'}"
+					? 'font-medium text-ink'
+					: 'text-muted hover:text-ink'}"
 			>
 				<chapter.icon class="size-4 shrink-0" />
 				<span>{chapter.title}</span>
@@ -44,11 +47,11 @@
 				type="button"
 				onclick={() => (open[chapter.slug] = !open[chapter.slug])}
 				aria-expanded={open[chapter.slug]}
-				class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors {isChapterActive(
+				class="flex items-center gap-2.5 border-b border-line py-2.5 text-sm transition-colors {isChapterActive(
 					chapter.slug,
 				)
-					? 'text-corp-ink'
-					: 'text-corp-gray hover:bg-corp-gray/5 hover:text-corp-ink'}"
+					? 'font-medium text-ink'
+					: 'text-muted hover:text-ink'}"
 			>
 				<chapter.icon class="size-4 shrink-0" />
 				<span class="flex-1 text-left">{chapter.title}</span>
@@ -60,19 +63,19 @@
 			</button>
 
 			{#if open[chapter.slug]}
-				<div class="mb-1 ml-4 flex flex-col gap-0.5 border-l border-corp-gray/20 pl-2">
+				<div class="flex flex-col border-b border-line py-2 pl-4">
 					{#each chapter.children ?? [] as child (child.slug)}
 						<a
 							href="{MANUAL_BASE_PATH}/{chapter.slug}/{child.slug}"
 							aria-current={isPageActive(chapter.slug, child.slug)
 								? "page"
 								: undefined}
-							class="rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors {isPageActive(
+							class="border-l px-3 py-1.5 text-[13px] transition-colors {isPageActive(
 								chapter.slug,
 								child.slug,
 							)
-								? 'bg-corp-blue/10 text-corp-blue'
-								: 'text-corp-gray hover:bg-corp-gray/5 hover:text-corp-ink'}"
+								? 'border-corp-blue font-medium text-ink'
+								: 'border-line text-muted hover:text-ink'}"
 						>
 							{child.title}
 						</a>

@@ -51,8 +51,10 @@
 			id={name}
 			{name}
 			class={[
-				"h-10 w-full rounded-lg border bg-white px-3 text-sm text-[#1A1A1A] outline-none transition-colors placeholder:text-corp-gray/50",
-				errors ? "border-red-500" : "border-corp-gray/20 focus:border-corp-blue/50",
+				"h-9 w-full rounded-sm border bg-paper px-3 text-sm text-ink outline-none transition-colors placeholder:text-muted",
+				errors
+					? "border-red-500"
+					: "border-line focus:border-corp-blue focus:ring-2 focus:ring-corp-blue/10",
 			]}
 			{value}
 			{required}

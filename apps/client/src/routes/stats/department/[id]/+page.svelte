@@ -9,6 +9,7 @@
 	import { CircleAlert, Loader, RotateCcw } from "@lucide/svelte"
 
 	import Button from "$shared/components/ui/button.svelte"
+	import Label from "$shared/components/ui/label.svelte"
 	import Select from "$shared/components/ui/select.svelte"
 	import YearRange from "$shared/components/ui/year-range.svelte"
 	import DepartmentStats from "$stats/components/department-stats.svelte"
@@ -58,20 +59,20 @@
 <div class="flex flex-col">
 	{#if detailQuery.isPending}
 		<div class="flex items-center justify-center py-16">
-			<Loader class="size-6 animate-spin text-corp-gray" />
+			<Loader class="size-6 animate-spin text-muted" />
 		</div>
 	{:else if detailQuery.isError || !detailQuery.data}
 		<div class="flex flex-col items-center justify-center py-16 text-center">
 			<CircleAlert class="size-8 text-red-500" />
-			<p class="mt-3 text-sm text-corp-gray">Error al cargar los datos del departamento.</p>
+			<p class="mt-3 text-sm text-muted">Error al cargar los datos del departamento.</p>
 		</div>
 	{:else}
 		<div class="mb-6 flex flex-wrap items-start justify-between gap-4">
 			<div>
-				<h1 class="text-xl font-semibold text-corp-ink">
+				<h1 class="font-serif text-[26px] leading-tight text-ink sm:text-[30px]">
 					Departamento de {detailQuery.data.department}
 				</h1>
-				<p class="mt-1 text-sm text-corp-gray">Detalle de publicaciones por departamento</p>
+				<p class="mt-1 text-sm text-muted">Detalle de publicaciones por departamento</p>
 			</div>
 
 			<div class="flex items-end gap-3">
@@ -83,12 +84,16 @@
 					placeholderFrom="DESDE"
 					placeholderTo="HASTA"
 				/>
-				<Select
-					items={optionItems}
-					bind:value={params.option}
-					placeholder="Opción Académica"
-					class="min-w-48"
-				/>
+				<div class="space-y-1.5">
+					<Label>Opción Académica</Label>
+					<Select
+						id="department-option"
+						items={optionItems}
+						bind:value={params.option}
+						placeholder="Opción Académica"
+						class="min-w-48"
+					/>
+				</div>
 				<Button variant="secondary" onclick={() => params.reset()}>
 					<RotateCcw class="size-3.5" />
 					Limpiar

@@ -34,14 +34,14 @@
 {/snippet}
 
 <div class="space-y-4">
-	<div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+	<div class="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
 		<StatCard label="Total publicaciones" value={data.facultySummary.totalWorks} />
 		<StatCard label="WoS" value={data.facultySummary.wosCount} variant="blue" />
 		<StatCard label="Scopus" value={data.facultySummary.scopusCount} variant="gold" />
 		<StatCard label="Sin indexar" value={unindexed} variant="muted" />
 	</div>
 
-	<div class="overflow-hidden rounded-xl border border-corp-gray/20 bg-white">
+	<div>
 		<StatsSection
 			title="Tendencia anual de publicaciones"
 			icon={ChartBar}

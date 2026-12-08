@@ -56,20 +56,20 @@
 				<path d={arc.d} fill="none" stroke={arc.color} stroke-width={stroke} />
 			{/if}
 		{/each}
-		<text x={center} y={center - 4} text-anchor="middle" class="fill-corp-ink text-xl font-bold"
+		<text x={center} y={center - 4} text-anchor="middle" class="fill-ink font-medium text-xl"
 			>{total}</text
 		>
-		<text x={center} y={center + 16} text-anchor="middle" class="fill-corp-gray text-xs"
+		<text x={center} y={center + 16} text-anchor="middle" class="fill-muted text-xs"
 			>publicaciones</text
 		>
 	</svg>
 
-	<div class="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs font-medium">
+	<div class="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs">
 		{#each arcs as arc (arc.label)}
-			<span class="inline-flex items-center gap-1.5">
+			<span class="inline-flex items-center gap-1.5 text-ink">
 				<span class="inline-block size-2.5 rounded-full" style="background:{arc.color}"
 				></span>
-				{arc.label} <span class="text-corp-gray">{arc.value} ({arc.pct}%)</span>
+				{arc.label} <span class="text-muted">{arc.value} ({arc.pct}%)</span>
 			</span>
 		{/each}
 	</div>

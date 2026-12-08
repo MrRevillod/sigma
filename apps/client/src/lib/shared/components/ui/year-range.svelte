@@ -40,30 +40,37 @@
 
 <div class={className} role="group" aria-label="Rango de años">
 	{#if label}
-		<span class="mb-1.5 block text-xs font-medium tracking-wide uppercase text-corp-gray">
+		<span class="mb-1.5 block text-[11px] font-medium tracking-[0.14em] uppercase text-muted">
 			{label}
 		</span>
 	{/if}
 	<div class="flex items-end gap-2">
 		<div class="flex-1 space-y-1">
 			{#if showLabels}
-				<span class="block text-xs font-medium text-corp-gray">{labelFrom}</span>
+				<span class="block text-[11px] text-muted">{labelFrom}</span>
 			{/if}
 			<Select
 				items={years}
 				bind:value={yearFrom}
 				placeholder={placeholderFrom}
+				ariaLabel={labelFrom}
 				class="w-full"
 			/>
 		</div>
-		<div class="flex items-center pb-3 px-0.5 text-corp-gray/40" aria-hidden="true">
+		<div class="flex items-center pb-3 px-0.5 text-muted/60" aria-hidden="true">
 			<Minus class="size-3" />
 		</div>
 		<div class="flex-1 space-y-1">
 			{#if showLabels}
-				<span class="block text-xs font-medium text-corp-gray">{labelTo}</span>
+				<span class="block text-[11px] text-muted">{labelTo}</span>
 			{/if}
-			<Select items={years} bind:value={yearTo} placeholder={placeholderTo} class="w-full" />
+			<Select
+				items={years}
+				bind:value={yearTo}
+				placeholder={placeholderTo}
+				ariaLabel={labelTo}
+				class="w-full"
+			/>
 		</div>
 	</div>
 </div>

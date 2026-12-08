@@ -14,6 +14,7 @@ const config = {
 			"$auth": "src/lib/auth",
 			"$shared": "src/lib/shared",
 			"$research": "src/lib/research",
+			"$catalog": "src/lib/catalog",
 			"$works": "src/lib/research/works",
 			"$stats": "src/lib/research/stats",
 			"$collaborations": "src/lib/research/collaborations",

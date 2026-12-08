@@ -8,7 +8,14 @@
 	import { forceCenter, forceCollide, forceLink, forceManyBody } from "d3-force"
 	import { Chart, Circle, Layer, Link, Tooltip, type ChartState } from "layerchart"
 	import { ForceSimulation } from "layerchart/force"
-	import { CircleAlert, Loader, Network, SlidersHorizontal, X } from "@lucide/svelte"
+	import {
+		ChevronDown,
+		ChevronUp,
+		CircleAlert,
+		Loader,
+		Network,
+		SlidersHorizontal,
+	} from "@lucide/svelte"
 	import { Switch } from "bits-ui"
 
 	import { useCollaborationGraphQuery } from "$collaborations/queries"
@@ -28,7 +35,7 @@
 
 	let scoreThreshold = $state(60)
 	let minCoincidences = $state(2)
-	let controlsOpen = $state(true)
+	let controlsOpen = $state(false)
 
 	let appliedScoreThreshold = $state(0.6)
 	let appliedMinCoincidences = $state(2)
@@ -131,19 +138,17 @@
 
 	function nodeFill(node: GraphNode): string {
 		if (node.kind === "focus") return "#0075B4"
-		if (node.kind === "recommendation") return "#F0FDF4"
-		return "#5B9FD4"
+		return "#FCFCFB"
 	}
 
 	function nodeStroke(node: GraphNode): string {
-		if (node.kind === "focus") return "#0075B4"
-		if (node.kind === "recommendation") return "#22C55E"
-		return "#B9CFDF"
+		if (node.kind === "recommendation") return "#8A6D00"
+		return "#0075B4"
 	}
 
 	function edgeClass(link: GraphLink): string {
-		if (link.kind === "recommendation") return "stroke-green-500"
-		return isFocusEdge(link) ? "stroke-corp-blue" : "stroke-corp-gray"
+		if (link.kind === "recommendation") return "stroke-corp-gold"
+		return isFocusEdge(link) ? "stroke-corp-blue" : "stroke-muted"
 	}
 
 	let hoveredId = $state<string | null>(null)
@@ -262,222 +267,199 @@
 <div class="flex h-full min-h-0 flex-col">
 	{#if query.isPending}
 		<div class="flex min-h-0 flex-1 items-center justify-center">
-			<Loader class="size-5 animate-spin text-corp-gray" />
+			<Loader class="size-5 animate-spin text-muted" />
 		</div>
 	{:else if query.isError}
 		<div class="flex min-h-0 flex-1 flex-col items-center justify-center text-center">
 			<CircleAlert class="size-6 text-red-500" />
-			<p class="mt-2 text-sm text-corp-gray">Error al cargar la red de colaboración.</p>
+			<p class="mt-2 text-sm text-muted">Error al cargar la red de colaboración.</p>
 		</div>
 	{:else}
-		<div class="relative min-h-0 flex-1 overflow-hidden px-6 pb-6">
-			<div class="absolute right-6 top-4 z-20">
-				{#if controlsOpen}
-					<div
-						class="w-64 rounded-xl border border-corp-gray/20 bg-white p-4 shadow-lg"
-						role="dialog"
-						aria-label="Ajustes del grafo"
+		<div class="shrink-0 border-b border-line">
+			<div class="flex flex-wrap items-center gap-x-6 gap-y-3 px-6 py-3">
+				<div class="flex items-center gap-2">
+					<Switch.Root
+						bind:checked={showCollaborations}
+						aria-label="Mostrar colaboraciones"
 					>
-						<div class="mb-3 flex items-center justify-between">
-							<p
-								class="text-xs font-semibold tracking-widest uppercase text-corp-blue"
+						{#snippet children({ checked })}
+							<span
+								class="flex h-5 w-9 items-center rounded-full p-0.5 transition-colors {checked
+									? 'bg-corp-blue'
+									: 'bg-line'}"
 							>
-								Ajustes del grafo
-							</p>
-							<button
-								type="button"
-								title="Cerrar ajustes"
-								class="flex size-6 items-center justify-center rounded-md text-corp-gray transition-colors hover:bg-corp-gray/10 hover:text-[#1A1A1A]"
-								onclick={() => (controlsOpen = false)}
+								<span
+									class="size-4 rounded-full bg-paper transition-transform {checked
+										? 'translate-x-4'
+										: ''}"
+								></span>
+							</span>
+						{/snippet}
+					</Switch.Root>
+					<span class="flex items-center gap-2 text-sm text-ink">
+						<span class="size-2.5 rounded-full bg-corp-blue"></span>
+						Colaboraciones
+					</span>
+				</div>
+				<div class="flex items-center gap-2">
+					<Switch.Root bind:checked={showSuggestions} aria-label="Mostrar sugerencias">
+						{#snippet children({ checked })}
+							<span
+								class="flex h-5 w-9 items-center rounded-full p-0.5 transition-colors {checked
+									? 'bg-corp-blue'
+									: 'bg-line'}"
 							>
-								<X class="size-3.5" />
-							</button>
-						</div>
-
-						<div class="space-y-2.5">
-							<div class="flex items-center justify-between gap-3">
-								<span class="flex items-center gap-2 text-sm text-[#1A1A1A]">
-									<span class="size-2.5 rounded-full bg-corp-blue"></span>
-									Colaboraciones
-								</span>
-								<Switch.Root bind:checked={showCollaborations} class="shrink-0">
-									{#snippet children({ checked })}
-										<span
-											class="flex h-5 w-9 items-center rounded-full p-0.5 transition-colors {checked
-												? 'bg-corp-blue'
-												: 'bg-corp-gray/30'}"
-										>
-											<span
-												class="size-4 rounded-full bg-white transition-transform {checked
-													? 'translate-x-4'
-													: ''}"
-											></span>
-										</span>
-									{/snippet}
-								</Switch.Root>
-							</div>
-							<div class="flex items-center justify-between gap-3">
-								<span class="flex items-center gap-2 text-sm text-[#1A1A1A]">
-									<span class="size-2.5 rounded-full bg-green-500"></span>
-									Sugerencias
-								</span>
-								<Switch.Root bind:checked={showSuggestions} class="shrink-0">
-									{#snippet children({ checked })}
-										<span
-											class="flex h-5 w-9 items-center rounded-full p-0.5 transition-colors {checked
-												? 'bg-corp-blue'
-												: 'bg-corp-gray/30'}"
-										>
-											<span
-												class="size-4 rounded-full bg-white transition-transform {checked
-													? 'translate-x-4'
-													: ''}"
-											></span>
-										</span>
-									{/snippet}
-								</Switch.Root>
-							</div>
-							<div class="flex items-center justify-between gap-3">
-								<span class="text-sm text-[#1A1A1A]">Peso en aristas</span>
-								<Switch.Root bind:checked={showWeights} class="shrink-0">
-									{#snippet children({ checked })}
-										<span
-											class="flex h-5 w-9 items-center rounded-full p-0.5 transition-colors {checked
-												? 'bg-corp-blue'
-												: 'bg-corp-gray/30'}"
-										>
-											<span
-												class="size-4 rounded-full bg-white transition-transform {checked
-													? 'translate-x-4'
-													: ''}"
-											></span>
-										</span>
-									{/snippet}
-								</Switch.Root>
-							</div>
-						</div>
-
-						<div class="my-3 border-t border-corp-gray/10"></div>
-
-						<div class="space-y-3">
-							<div class="flex items-center justify-between gap-3">
-								<label
-									for="graph-link-distance"
-									class="text-xs font-medium uppercase tracking-wide text-corp-gray"
-									>Separación</label
-								>
-								<div class="flex items-center gap-2">
-									<input
-										id="graph-link-distance"
-										type="range"
-										min="80"
-										max="200"
-										step="5"
-										bind:value={linkDistance}
-										class="w-24 accent-corp-blue"
-									/>
-									<span class="w-8 text-xs text-corp-gray tabular-nums"
-										>{linkDistance}</span
-									>
-								</div>
-							</div>
-							<div class="flex items-center justify-between gap-3">
-								<label
-									for="graph-zoom"
-									class="text-xs font-medium uppercase tracking-wide text-corp-gray"
-									>Zoom</label
-								>
-								<div class="flex items-center gap-2">
-									<input
-										id="graph-zoom"
-										type="range"
-										min="50"
-										max="400"
-										step="5"
-										value={zoomPercent}
-										oninput={(e) =>
-											setZoomPercent(Number(e.currentTarget.value))}
-										class="w-24 accent-corp-blue"
-									/>
-									<span class="w-9 text-xs text-corp-gray tabular-nums"
-										>{zoomPercent}%</span
-									>
-								</div>
-							</div>
-						</div>
-
-						<div class="my-3 border-t border-corp-gray/10"></div>
-
-						<div class="space-y-3">
-							<div class="flex items-center justify-between gap-3">
-								<label
-									for="graph-score-threshold"
-									class="text-xs font-medium uppercase tracking-wide text-corp-gray"
-									>Porcentaje de coincidencia</label
-								>
-								<div class="flex items-center gap-2">
-									<input
-										id="graph-score-threshold"
-										type="range"
-										min="10"
-										max="100"
-										step="10"
-										bind:value={scoreThreshold}
-										onchange={() => applyScoreThreshold(scoreThreshold)}
-										class="w-20 accent-corp-blue"
-									/>
-									<span class="w-7 text-xs text-corp-gray tabular-nums"
-										>{scoreThreshold}%</span
-									>
-								</div>
-							</div>
-							<div class="flex items-center justify-between gap-3">
-								<label
-									for="graph-min-coincidences"
-									class="text-xs font-medium uppercase tracking-wide text-corp-gray"
-									>Coincidencias por publicación</label
-								>
-								<div class="flex items-center gap-2">
-									<input
-										id="graph-min-coincidences"
-										type="range"
-										min="1"
-										max="10"
-										step="1"
-										bind:value={minCoincidences}
-										onchange={() => applyMinCoincidences(minCoincidences)}
-										class="w-20 accent-corp-blue"
-									/>
-									<span class="w-7 text-xs text-corp-gray tabular-nums"
-										>{minCoincidences}</span
-									>
-								</div>
-							</div>
-						</div>
-					</div>
-				{:else}
-					<button
-						type="button"
-						title="Ajustes del grafo"
-						class="flex size-8 items-center justify-center rounded-lg border border-corp-gray/20 bg-white text-corp-blue transition-colors hover:bg-corp-gray/5 active:scale-[0.96]"
-						onclick={() => (controlsOpen = true)}
-					>
-						<SlidersHorizontal class="size-4" />
-					</button>
-				{/if}
+								<span
+									class="size-4 rounded-full bg-paper transition-transform {checked
+										? 'translate-x-4'
+										: ''}"
+								></span>
+							</span>
+						{/snippet}
+					</Switch.Root>
+					<span class="flex items-center gap-2 text-sm text-ink">
+						<span class="size-2.5 rounded-full bg-corp-gold"></span>
+						Sugerencias
+					</span>
+				</div>
+				<button
+					type="button"
+					class="ml-auto inline-flex items-center gap-1.5 rounded-sm border border-line px-2.5 py-1.5 text-[11px] font-medium tracking-[0.14em] uppercase text-muted transition-colors hover:bg-paper-deep hover:text-ink"
+					aria-expanded={controlsOpen}
+					onclick={() => (controlsOpen = !controlsOpen)}
+				>
+					<SlidersHorizontal class="size-3.5" />
+					Ajustes
+					{#if controlsOpen}
+						<ChevronUp class="size-3.5" />
+					{:else}
+						<ChevronDown class="size-3.5" />
+					{/if}
+				</button>
 			</div>
 
+			{#if controlsOpen}
+				<div
+					class="flex flex-wrap items-start gap-x-8 gap-y-4 border-t border-line px-6 py-3"
+				>
+					<div class="flex flex-col gap-1.5">
+						<span class="text-sm text-ink">Peso en aristas</span>
+						<Switch.Root
+							bind:checked={showWeights}
+							aria-label="Mostrar peso en aristas"
+						>
+							{#snippet children({ checked })}
+								<span
+									class="flex h-5 w-9 items-center rounded-full p-0.5 transition-colors {checked
+										? 'bg-corp-blue'
+										: 'bg-line'}"
+								>
+									<span
+										class="size-4 rounded-full bg-paper transition-transform {checked
+											? 'translate-x-4'
+											: ''}"
+									></span>
+								</span>
+							{/snippet}
+						</Switch.Root>
+					</div>
+					<div class="flex flex-col gap-1.5">
+						<label
+							for="graph-link-distance"
+							class="text-[11px] font-medium tracking-[0.14em] uppercase text-muted"
+							>Separación</label
+						>
+						<div class="flex items-center gap-2">
+							<input
+								id="graph-link-distance"
+								type="range"
+								min="80"
+								max="200"
+								step="5"
+								bind:value={linkDistance}
+								class="w-24 accent-corp-blue"
+							/>
+							<span class="w-8 text-xs text-muted tabular-nums">{linkDistance}</span>
+						</div>
+					</div>
+					<div class="flex flex-col gap-1.5">
+						<label
+							for="graph-zoom"
+							class="text-[11px] font-medium tracking-[0.14em] uppercase text-muted"
+							>Zoom</label
+						>
+						<div class="flex items-center gap-2">
+							<input
+								id="graph-zoom"
+								type="range"
+								min="50"
+								max="400"
+								step="5"
+								value={zoomPercent}
+								oninput={(e) => setZoomPercent(Number(e.currentTarget.value))}
+								class="w-24 accent-corp-blue"
+							/>
+							<span class="w-9 text-xs text-muted tabular-nums">{zoomPercent}%</span>
+						</div>
+					</div>
+					<div class="flex flex-col gap-1.5">
+						<label
+							for="graph-score-threshold"
+							class="text-[11px] font-medium tracking-[0.14em] uppercase text-muted"
+							>Porcentaje de coincidencia</label
+						>
+						<div class="flex items-center gap-2">
+							<input
+								id="graph-score-threshold"
+								type="range"
+								min="10"
+								max="100"
+								step="10"
+								bind:value={scoreThreshold}
+								onchange={() => applyScoreThreshold(scoreThreshold)}
+								class="w-20 accent-corp-blue"
+							/>
+							<span class="w-7 text-xs text-muted tabular-nums"
+								>{scoreThreshold}%</span
+							>
+						</div>
+					</div>
+					<div class="flex flex-col gap-1.5">
+						<label
+							for="graph-min-coincidences"
+							class="text-[11px] font-medium tracking-[0.14em] uppercase text-muted"
+							>Coincidencias por publicación</label
+						>
+						<div class="flex items-center gap-2">
+							<input
+								id="graph-min-coincidences"
+								type="range"
+								min="1"
+								max="10"
+								step="1"
+								bind:value={minCoincidences}
+								onchange={() => applyMinCoincidences(minCoincidences)}
+								class="w-20 accent-corp-blue"
+							/>
+							<span class="w-7 text-xs text-muted tabular-nums"
+								>{minCoincidences}</span
+							>
+						</div>
+					</div>
+				</div>
+			{/if}
+		</div>
+
+		<div class="relative min-h-0 flex-1 overflow-hidden px-6 py-4">
 			{#if isEmptyGraph}
 				<div class="flex h-full flex-col items-center justify-center text-center">
 					<div
-						class="mb-3 flex size-12 items-center justify-center rounded-full bg-corp-blue/5"
+						class="mb-3 flex size-12 items-center justify-center rounded-full border border-line"
 					>
-						<Network class="size-5 text-corp-blue/60" />
+						<Network class="size-5 text-muted" />
 					</div>
-					<p class="text-sm text-[#1A1A1A]">
-						No hay colaboraciones internas registradas.
-					</p>
-					<p class="mt-1 max-w-sm text-xs text-corp-gray">
+					<p class="text-sm text-ink">No hay colaboraciones internas registradas.</p>
+					<p class="mt-1 max-w-sm text-xs text-muted">
 						Este académico no comparte publicaciones con otros académicos de la
 						facultad.
 					</p>
@@ -546,8 +528,8 @@
 													x={mid.x}
 													y={mid.y}
 													text-anchor="middle"
-													class="fill-green-600 text-[10px] font-semibold"
-													stroke="white"
+													class="fill-corp-gold text-[11px] font-medium"
+													stroke="#FCFCFB"
 													stroke-width="3"
 													paint-order="stroke"
 												>
@@ -586,8 +568,8 @@
 													x={mid.x}
 													y={mid.y}
 													text-anchor="middle"
-													class="fill-corp-blue text-[10px] font-semibold"
-													stroke="white"
+													class="fill-corp-blue text-[11px] font-medium"
+													stroke="#FCFCFB"
 													stroke-width="3"
 													paint-order="stroke"
 												>
@@ -624,7 +606,7 @@
 												x={node.x ?? 0}
 												y={(node.y ?? 0) + nodeRadius(node) + 14}
 												text-anchor="middle"
-												class="fill-corp-gray text-[11px] font-medium"
+												class="fill-muted text-[11px] font-medium"
 												opacity={nodeOpacity(node)}
 											>
 												{shortLabel(node.displayName)}
@@ -638,30 +620,30 @@
 						<Tooltip.Root variant="none">
 							{#if context.tooltip.data}
 								<div
-									class="pointer-events-none rounded-lg border border-corp-gray/20 bg-white px-3 py-2 shadow-lg"
+									class="pointer-events-none rounded-sm border border-line bg-paper px-3 py-2"
 								>
 									{#if tooltipBadge(context.tooltip.data)}
 										<span
-											class={`mb-1 inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
+											class={`mb-1 inline-block rounded-sm px-2 py-0.5 text-[11px] font-medium uppercase tracking-[0.08em] ${
 												context.tooltip.data.kind === "recommendation"
-													? "bg-green-600/10 text-green-600"
+													? "bg-corp-gold/10 text-gold-ink"
 													: "bg-corp-blue/10 text-corp-blue"
 											}`}
 										>
 											{tooltipBadge(context.tooltip.data)}
 										</span>
 									{/if}
-									<p class="text-[13px] font-semibold text-[#1A1A1A]">
+									<p class="text-[13px] font-medium text-ink">
 										{context.tooltip.data.displayName}
 									</p>
-									<p class="mt-0.5 text-xs text-corp-gray">
+									<p class="mt-0.5 text-xs text-muted">
 										{context.tooltip.data.department}
 									</p>
-									<p class="mt-0.5 text-xs text-corp-gray">
+									<p class="mt-0.5 text-xs text-muted">
 										{context.tooltip.data.totalWorks} publicaciones
 									</p>
 									{#if context.tooltip.data.kind === "recommendation"}
-										<p class="mt-0.5 text-xs font-medium text-green-600">
+										<p class="mt-0.5 text-xs font-medium text-gold-ink">
 											{context.tooltip.data.weight} coincidencias
 										</p>
 									{/if}
@@ -675,9 +657,7 @@
 
 		{#if !isEmptyGraph && (showCollaborations || showSuggestions)}
 			<div class="shrink-0">
-				<div
-					class="flex items-center justify-center gap-6 px-6 pb-4 text-xs text-corp-gray"
-				>
+				<div class="flex items-center justify-center gap-6 px-6 pb-4 text-xs text-muted">
 					{#if showCollaborations && (graph?.edges.length ?? 0) > 0}
 						<span class="flex items-center gap-1.5">
 							<span class="size-2.5 rounded-full bg-corp-blue"></span>
@@ -686,7 +666,7 @@
 					{/if}
 					{#if showSuggestions}
 						<span class="flex items-center gap-1.5">
-							<span class="size-2.5 rounded-full bg-green-500"></span>
+							<span class="size-2.5 rounded-full bg-corp-gold"></span>
 							Posible colaboración
 						</span>
 					{/if}

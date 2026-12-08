@@ -35,7 +35,7 @@
 			cell: (info) =>
 				renderSnippet(numberSnippet, {
 					value: info.getValue(),
-					cls: "font-semibold text-corp-ink",
+					cls: "font-medium text-ink",
 				}),
 		}),
 		helper.accessor("wos", {
@@ -53,7 +53,7 @@
 			cell: (info) =>
 				renderSnippet(numberSnippet, {
 					value: info.getValue(),
-					cls: "font-medium text-corp-gold",
+					cls: "font-medium text-gold-ink",
 				}),
 		}),
 		helper.accessor("unindexed", {
@@ -62,7 +62,7 @@
 			cell: (info) =>
 				renderSnippet(numberSnippet, {
 					value: info.getValue(),
-					cls: "font-medium text-corp-gray",
+					cls: "font-medium text-muted",
 				}),
 		}),
 		helper.accessor("option", {

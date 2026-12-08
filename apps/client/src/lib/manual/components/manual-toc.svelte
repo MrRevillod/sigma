@@ -54,8 +54,10 @@
 </script>
 
 <nav aria-label="En esta página">
-	<p class="mb-3 text-xs font-semibold uppercase tracking-wider text-corp-gray">En esta página</p>
-	<ul class="border-l border-corp-gray/20">
+	<p class="mb-3 text-[11px] font-medium tracking-[0.14em] uppercase text-muted">
+		En esta página
+	</p>
+	<ul class="border-l border-line">
 		{#each entries as entry (entry.id)}
 			<li>
 				<a
@@ -65,8 +67,8 @@
 					3
 						? 'pl-6'
 						: 'pl-3'} {activeId === entry.id
-						? 'border-corp-blue font-medium text-corp-blue'
-						: 'border-transparent text-corp-gray hover:text-corp-ink'}"
+						? 'border-corp-blue font-medium text-ink'
+						: 'border-transparent text-muted hover:text-ink'}"
 				>
 					{entry.text}
 				</a>

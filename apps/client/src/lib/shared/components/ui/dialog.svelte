@@ -32,15 +32,15 @@
 		/>
 		<DialogPrimitive.Content
 			{...contentProps}
-			class="data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 fixed left-1/2 top-1/2 z-50 max-h-[calc(100dvh_-_2rem)] w-full -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain rounded-xl border border-corp-gray/20 bg-white p-6 shadow-lg {className}"
+			class="data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 fixed left-1/2 top-1/2 z-50 max-h-[calc(100dvh/var(--ui-scale)-2rem)] w-full -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain rounded-sm border border-line bg-paper p-6 shadow-[0_24px_64px_-32px_rgba(26,26,26,0.4)] {className}"
 		>
-			<div class="mb-4 flex items-start justify-between">
+			<div class="mb-5 flex items-start justify-between gap-4">
 				<div>
-					<DialogPrimitive.Title class="text-lg font-semibold text-[#1A1A1A]">
+					<DialogPrimitive.Title class="font-serif text-[22px] leading-tight text-ink">
 						{title}
 					</DialogPrimitive.Title>
 					{#if description}
-						<DialogPrimitive.Description class="mt-1 text-sm text-corp-gray">
+						<DialogPrimitive.Description class="mt-1 text-sm text-muted">
 							{description}
 						</DialogPrimitive.Description>
 					{/if}
@@ -50,7 +50,7 @@
 						{@render actions()}
 					{/if}
 					<DialogPrimitive.Close
-						class="flex size-8 items-center justify-center rounded-lg text-corp-gray transition-colors hover:bg-corp-gray/5 hover:text-[#1A1A1A]"
+						class="flex size-8 items-center justify-center rounded-sm text-muted transition-colors hover:bg-paper-deep hover:text-ink"
 					>
 						<X class="size-4" />
 					</DialogPrimitive.Close>

@@ -64,7 +64,7 @@
 {#snippet facultyAction()}
 	<a
 		href="/stats/faculty"
-		class="inline-flex items-center gap-1 text-xs font-medium tracking-wide uppercase text-corp-blue transition-colors hover:text-corp-blue/80 hover:underline"
+		class="inline-flex items-center gap-1 text-[12px] text-muted underline decoration-line underline-offset-4 transition hover:text-ink hover:decoration-ink"
 	>
 		Ver detalle completo <ArrowRight class="size-3" />
 	</a>
@@ -85,7 +85,7 @@
 {#snippet productivityInfoAction()}
 	<button
 		type="button"
-		class="flex size-9 shrink-0 items-center justify-center rounded-lg text-corp-gray transition-colors hover:bg-corp-gray/5 hover:text-corp-ink"
+		class="flex size-9 shrink-0 items-center justify-center rounded-sm text-muted transition-colors hover:bg-paper-deep hover:text-ink"
 		title="Cómo se calcula este indicador"
 		aria-label="Cómo se calcula este indicador"
 		onclick={() => (showProductivityInfo = true)}
@@ -94,7 +94,7 @@
 	</button>
 {/snippet}
 
-<div class="overflow-hidden rounded-xl border border-corp-gray/20 bg-white">
+<div>
 	<StatsSection
 		title="Métricas y Estadísticas de la Facultad"
 		icon={ChartBar}

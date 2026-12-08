@@ -17,8 +17,8 @@
 </script>
 
 <div class="flex h-full flex-col items-center justify-center px-4 py-8 text-center">
-	<p class="text-6xl font-semibold text-corp-blue">{status}</p>
-	<h1 class="mt-4 text-lg font-semibold text-[#1A1A1A]">{title}</h1>
-	<p class="mt-2 max-w-md text-sm text-corp-gray">{description}</p>
-	<Button class="mt-6" onclick={() => goto("/works")}>Volver al inicio</Button>
+	<p class="font-serif text-[64px] leading-none text-corp-blue">{status}</p>
+	<h1 class="mt-4 font-serif text-[28px] leading-tight text-ink">{title}</h1>
+	<p class="mt-2 max-w-md text-sm text-muted">{description}</p>
+	<Button class="mt-6" onclick={() => goto("/")}>Volver al inicio</Button>
 </div>

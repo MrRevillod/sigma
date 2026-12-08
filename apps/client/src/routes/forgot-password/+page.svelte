@@ -21,13 +21,13 @@
 	}))
 </script>
 
-<div class="flex h-full items-center justify-center px-4 py-8">
-	<section class="w-full max-w-md rounded-xl border border-corp-gray/20 bg-white px-6 py-8">
+<div class="flex min-h-[60vh] items-center justify-center px-4 py-12">
+	<section class="w-full max-w-md border-y border-line bg-paper px-6 py-8">
 		{#if forgotMutation.isSuccess}
 			<div class="flex flex-col items-center text-center">
-				<CircleCheck class="size-10 text-green-500" />
-				<h1 class="mt-4 text-lg font-semibold text-[#1A1A1A]">Revisa tu correo</h1>
-				<p class="mt-2 text-sm text-corp-gray">
+				<CircleCheck class="size-10 text-green-600" />
+				<h1 class="mt-4 font-serif text-[26px] leading-tight text-ink">Revisa tu correo</h1>
+				<p class="mt-2 text-sm text-muted">
 					Si el correo está registrado, recibirás un enlace para restablecer tu
 					contraseña. Revisa también la carpeta de spam o correo no deseado.
 				</p>
@@ -62,7 +62,7 @@
 				</div>
 
 				<FormFooter submitLabel="Enviar enlace" isPending={forgotMutation.isPending}>
-					<p class="mr-auto text-sm text-corp-gray">
+					<p class="mr-auto text-sm text-muted">
 						<a
 							class="font-medium text-corp-blue underline decoration-corp-blue/30 underline-offset-3 hover:decoration-corp-blue/60"
 							href="/login"

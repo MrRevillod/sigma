@@ -38,15 +38,15 @@
 </script>
 
 {#if n === 0}
-	<p class="py-8 text-center text-sm text-corp-gray">Sin datos para mostrar.</p>
+	<p class="py-8 text-center text-sm text-muted">Sin datos para mostrar.</p>
 {:else}
 	<svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img">
 		{#each rings as f (f)}
 			<path
 				d={polygon(f)}
 				fill="none"
-				stroke="#878787"
-				stroke-opacity={f === 1 ? "0.4" : "0.25"}
+				stroke="#E7E5E0"
+				stroke-opacity={f === 1 ? "1" : "0.7"}
 				stroke-width="1"
 			/>
 		{/each}
@@ -80,8 +80,8 @@
 						? "start"
 						: "end"}
 				dy={Math.sin(a) > 0 ? "0.9em" : "-0.1em"}
-				class="text-[10px] font-bold"
-				fill={color}
+				class="text-[11px] font-medium"
+				fill="#5F5D57"
 			>
 				{item.acronym}
 			</text>

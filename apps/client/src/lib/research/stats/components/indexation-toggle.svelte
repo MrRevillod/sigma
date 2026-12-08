@@ -6,23 +6,23 @@
 	let { kind = $bindable("wos") }: Props = $props()
 </script>
 
-<div class="flex shrink-0 rounded-lg bg-corp-gray/10 p-1">
+<div class="flex shrink-0 overflow-hidden rounded-sm border border-line">
 	<button
 		type="button"
-		class="rounded-md px-3 py-1 text-xs font-semibold transition-[color,scale] duration-150 ease-out active:scale-[0.96] {kind ===
+		class="px-2.5 py-1 text-[11px] font-medium tracking-[0.08em] uppercase transition-colors {kind ===
 		'wos'
-			? 'bg-white text-corp-blue shadow-sm'
-			: 'text-corp-gray hover:text-corp-ink'}"
+			? 'bg-paper-deep text-corp-blue'
+			: 'text-muted hover:text-ink'}"
 		onclick={() => (kind = "wos")}
 	>
 		WoS
 	</button>
 	<button
 		type="button"
-		class="rounded-md px-3 py-1 text-xs font-semibold transition-[color,scale] duration-150 ease-out active:scale-[0.96] {kind ===
+		class="border-l border-line px-2.5 py-1 text-[11px] font-medium tracking-[0.08em] uppercase transition-colors {kind ===
 		'scopus'
-			? 'bg-white text-corp-gold shadow-sm'
-			: 'text-corp-gray hover:text-corp-ink'}"
+			? 'bg-paper-deep text-gold-ink'
+			: 'text-muted hover:text-ink'}"
 		onclick={() => (kind = "scopus")}
 	>
 		Scopus

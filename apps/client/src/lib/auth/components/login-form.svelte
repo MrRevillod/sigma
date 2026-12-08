@@ -39,7 +39,7 @@
 	const loading = $derived(loginMutation.isPending)
 </script>
 
-<section class="w-full max-w-md rounded-xl border border-corp-gray/20 bg-white px-6 py-8">
+<section class="w-full max-w-md border-y border-line bg-paper px-6 py-8">
 	<Form of={form} onsubmit={(output) => loginMutation.mutate(output)}>
 		<FormHeader
 			of={form}
@@ -74,9 +74,12 @@
 						{#snippet rightIcon()}
 							<button
 								type="button"
-								class="flex items-center justify-center size-8 text-corp-gray/50 transition-colors hover:text-corp-gray"
+								class="flex size-8 items-center justify-center text-muted transition-colors hover:text-ink"
 								onclick={() => (showPassword = !showPassword)}
-								tabindex={-1}
+								aria-label={showPassword
+									? "Ocultar contraseña"
+									: "Mostrar contraseña"}
+								aria-pressed={showPassword}
 							>
 								{#if showPassword}
 									<EyeOff class="size-4" />
@@ -91,7 +94,7 @@
 		</div>
 
 		<FormFooter submitLabel="Ingresar" isPending={loading}>
-			<p class="mr-auto text-sm text-corp-gray">
+			<p class="mr-auto text-sm text-muted">
 				<a
 					class="font-medium text-corp-blue underline decoration-corp-blue/30 underline-offset-3 hover:decoration-corp-blue/60"
 					href="/forgot-password"

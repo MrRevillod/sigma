@@ -5,6 +5,8 @@
 	import { authStore } from "$auth/store.svelte"
 	import { useSyncWorksMutation } from "$works/queries"
 
+	import Button from "$shared/components/ui/button.svelte"
+
 	interface Props {
 		academicId: string
 		orcid: string | null
@@ -35,22 +37,18 @@
 
 {#if authStore.isAuthenticated}
 	{#if !orcid || orcid === "NO TIENE" || orcid === "-"}
-		<button
+		<Button
+			variant="secondary"
 			type="button"
 			disabled
+			class="cursor-not-allowed"
 			title="El académico no tiene ORCID asociado"
-			class="inline-flex h-10 cursor-not-allowed items-center gap-1.5 rounded-md border border-corp-gray/20 bg-white px-3 text-xs font-medium text-corp-gray/50 opacity-60"
 		>
 			<CircleAlert class="size-3.5" />
 			Sin ORCID
-		</button>
+		</Button>
 	{:else}
-		<button
-			type="button"
-			onclick={handleSync}
-			disabled={mutation.isPending}
-			class="inline-flex h-10 items-center gap-1.5 rounded-md bg-corp-blue px-3 text-xs font-medium text-white shadow-sm transition-colors hover:bg-corp-blue/90 active:scale-[0.96] disabled:opacity-60"
-		>
+		<Button type="button" onclick={handleSync} disabled={mutation.isPending}>
 			{#if mutation.isPending}
 				<Loader class="size-3.5 animate-spin" />
 				Sincronizando...
@@ -58,6 +56,6 @@
 				<RefreshCw class="size-3.5" />
 				Sincronizar Publicaciones
 			{/if}
-		</button>
+		</Button>
 	{/if}
 {/if}

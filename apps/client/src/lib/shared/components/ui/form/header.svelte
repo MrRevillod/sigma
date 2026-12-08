@@ -11,11 +11,11 @@
 	let { of: formStore, heading, description }: Props = $props()
 </script>
 
-<div class="flex items-start justify-between gap-4 border-b border-corp-gray/20 pb-4 mb-4">
+<div class="flex items-start justify-between gap-4 border-b border-line pb-4 mb-4">
 	<div>
-		<h2 class="text-lg font-semibold text-[#1A1A1A]">{heading}</h2>
+		<h1 class="font-serif text-[22px] leading-tight text-ink">{heading}</h1>
 		{#if description}
-			<p class="mt-1 text-sm text-corp-gray">{description}</p>
+			<p class="mt-1 text-sm text-muted">{description}</p>
 		{/if}
 	</div>
 	<Button variant="ghost" size="sm" type="button" onclick={() => reset(formStore)}>

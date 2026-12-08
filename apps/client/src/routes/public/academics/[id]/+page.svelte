@@ -16,7 +16,7 @@
 	import TextInput from "$shared/components/ui/form/text-input.svelte"
 	import WorksSection from "$works/components/works-section.svelte"
 	import AcademicStats from "$stats/components/academic-stats.svelte"
-	import AcademicSidebar from "$academics/components/academic-sidebar.svelte"
+	import AcademicHeader from "$academics/components/academic-header.svelte"
 	import CollaborationGraph from "$collaborations/components/collaboration-graph.svelte"
 	import CollaborationGraphHelpDialog from "$collaborations/components/collaboration-graph-help-dialog.svelte"
 
@@ -83,80 +83,70 @@
 	}
 </script>
 
-<div class="h-full overflow-y-auto">
+<div class="min-h-full">
 	{#if academicQuery.isPending}
-		<div class="flex h-full items-center justify-center">
-			<Loader class="size-6 animate-spin text-corp-gray" />
+		<div class="flex min-h-[60vh] items-center justify-center">
+			<Loader class="size-6 animate-spin text-muted" />
 		</div>
 	{:else if academicQuery.isError || !academic}
-		<div class="flex h-full flex-col items-center justify-center text-center">
+		<div class="flex min-h-[60vh] flex-col items-center justify-center text-center">
 			<CircleAlert class="size-8 text-red-500" />
-			<p class="mt-3 text-sm text-corp-gray">Académico no encontrado.</p>
+			<p class="mt-3 text-sm text-muted">Académico no encontrado.</p>
 		</div>
 	{:else}
-		<div class="mx-auto max-w-[1600px] px-4 py-8 sm:px-6 lg:px-8">
-			<div class="grid grid-cols-1 gap-6 lg:grid-cols-[320px_1fr]">
-				<AcademicSidebar
-					{academic}
-					readonly
-					onRequestEdit={() => (requestEditDialogOpen = true)}
-				/>
-				<div class="flex h-[calc(100dvh-10rem)] flex-col">
-					<div class="mb-4 flex shrink-0 rounded-lg bg-corp-gray/10 p-1">
-						{#each tabs as tab (tab.key)}
+		<div class="mx-auto max-w-6xl py-8">
+			<AcademicHeader
+				{academic}
+				{tabs}
+				{activeTab}
+				onTabChange={(key) => (tabParams.tab = key as (typeof tabs)[number]["key"])}
+				onRequestEdit={() => (requestEditDialogOpen = true)}
+			/>
+
+			<div
+				class="mt-6 px-6"
+				role="tabpanel"
+				id="academic-panel"
+				aria-labelledby={`tab-${activeTab}`}
+			>
+				{#if activeTab === "collaborations"}
+					<section
+						class="flex h-[480px] flex-col overflow-hidden border-t border-line bg-paper md:h-[640px]"
+					>
+						<div
+							class="flex shrink-0 items-center justify-between gap-2 border-b border-line px-6 py-4"
+						>
+							<div
+								class="flex items-center gap-2 text-[11px] font-medium tracking-[0.14em] uppercase text-muted"
+							>
+								<Network class="size-3.5" />
+								Red de colaboración
+							</div>
 							<button
 								type="button"
-								class="flex-1 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors {activeTab ===
-								tab.key
-									? 'bg-white text-corp-blue shadow-sm'
-									: 'text-corp-gray hover:text-corp-ink'}"
-								onclick={() => (tabParams.tab = tab.key)}
+								title="Ayuda: cómo leer esta red"
+								class="flex size-7 items-center justify-center rounded-sm text-muted transition-colors hover:bg-paper-deep hover:text-ink"
+								onclick={() => (showGraphHelp = true)}
 							>
-								{tab.label}
+								<Info class="size-4" />
 							</button>
-						{/each}
-					</div>
-					<div class="min-h-0 flex-1 space-y-6 overflow-y-auto">
-						{#if activeTab === "collaborations"}
-							<section
-								class="flex h-full min-h-0 flex-col overflow-hidden rounded-xl border border-corp-gray/20 bg-white"
-							>
-								<div
-									class="flex shrink-0 items-center justify-between gap-2 border-b border-corp-gray/10 px-6 py-4"
-								>
-									<div
-										class="flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-corp-blue"
-									>
-										<Network class="size-4 text-corp-blue" />
-										Red de colaboración
-									</div>
-									<button
-										type="button"
-										title="Ayuda: cómo leer esta red"
-										class="flex size-7 items-center justify-center rounded-full text-corp-gray transition-colors hover:bg-corp-gray/10 hover:text-[#1A1A1A]"
-										onclick={() => (showGraphHelp = true)}
-									>
-										<Info class="size-4" />
-									</button>
-								</div>
-								<div class="min-h-0 flex-1">
-									<CollaborationGraph {academic} />
-								</div>
-							</section>
-						{:else if activeTab === "stats"}
-							<AcademicStats academicId={id} />
-						{:else}
-							<WorksSection
-								{academic}
-								readonly
-								bind:yearFrom={filtersParams.yearFrom}
-								bind:yearTo={filtersParams.yearTo}
-								bind:researchLineId={filtersParams.researchLineId}
-								bind:journalKind={filtersParams.journalKind as JournalKind}
-							/>
-						{/if}
-					</div>
-				</div>
+						</div>
+						<div class="min-h-0 flex-1">
+							<CollaborationGraph {academic} />
+						</div>
+					</section>
+				{:else if activeTab === "stats"}
+					<AcademicStats academicId={id} />
+				{:else}
+					<WorksSection
+						{academic}
+						readonly
+						bind:yearFrom={filtersParams.yearFrom}
+						bind:yearTo={filtersParams.yearTo}
+						bind:researchLineId={filtersParams.researchLineId}
+						bind:journalKind={filtersParams.journalKind as JournalKind}
+					/>
+				{/if}
 			</div>
 		</div>
 	{/if}
@@ -168,8 +158,8 @@
 	>
 		{#if requestSent}
 			<div class="flex flex-col items-center py-4 text-center">
-				<CircleCheck class="size-10 text-green-500" />
-				<p class="mt-3 text-sm text-corp-gray">
+				<CircleCheck class="size-10 text-green-600" />
+				<p class="mt-3 text-sm text-muted">
 					Revisa tu correo electrónico. Hemos enviado un enlace para editar tu perfil.
 				</p>
 			</div>

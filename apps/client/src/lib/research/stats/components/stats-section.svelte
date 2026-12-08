@@ -30,23 +30,21 @@
 	}: Props = $props()
 </script>
 
-<section class={first ? "" : "border-t border-corp-gray/20"}>
-	<div class="flex items-center transition-colors hover:bg-corp-gray/3">
+<section class="border-b border-line {first ? 'border-t' : ''}">
+	<div class="flex items-center">
 		<button
 			type="button"
-			class="flex min-w-0 flex-1 items-center gap-2 px-5 py-4 text-left"
+			class="flex min-w-0 flex-1 items-start gap-3 py-4 pr-2 text-left"
 			onclick={ontoggle}
 			aria-expanded={open}
 		>
-			<Icon class="size-4 shrink-0 text-corp-blue" />
+			<Icon class="mt-1 size-4 shrink-0 text-muted" />
 			<div class="min-w-0">
-				<h2 class="truncate text-sm font-semibold tracking-wide uppercase text-corp-blue">
+				<h2 class="font-serif text-[19px] leading-tight text-ink">
 					{title}
 				</h2>
 				{#if open && description}
-					<span
-						class="mt-0.5 block truncate text-xs font-normal normal-case text-corp-gray"
-					>
+					<span class="mt-1 block text-sm text-muted">
 						{description}
 					</span>
 				{/if}
@@ -63,19 +61,20 @@
 
 		<button
 			type="button"
-			class="flex items-center self-stretch px-4"
+			class="flex items-center self-stretch px-3"
 			onclick={ontoggle}
 			aria-expanded={open}
+			aria-label={open ? `Contraer ${title}` : `Expandir ${title}`}
 		>
 			<ChevronDown
-				class={`size-4 text-corp-gray transition-transform ${open ? "rotate-180" : ""}`}
+				class={`size-4 text-muted transition-transform ${open ? "rotate-180" : ""}`}
 			/>
 		</button>
 	</div>
 
 	{#if open}
 		<div
-			class="border-t border-corp-gray/10 p-6"
+			class="border-t border-line py-6"
 			transition:slide={{ duration: 250, easing: expoOut }}
 		>
 			{@render children?.()}

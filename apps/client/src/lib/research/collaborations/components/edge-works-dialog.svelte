@@ -31,9 +31,9 @@
 	class="max-w-xl"
 >
 	{#if !works || works.length === 0}
-		<p class="py-8 text-center text-sm text-corp-gray">No hay publicaciones para mostrar.</p>
+		<p class="py-8 text-center text-sm text-muted">No hay publicaciones para mostrar.</p>
 	{:else}
-		<ul class="divide-y divide-corp-gray/10">
+		<ul class="divide-y divide-line">
 			{#each works as work (work.id)}
 				<li>
 					<button
@@ -42,18 +42,18 @@
 						onclick={() => goto(`/works/${work.id}`)}
 					>
 						<span
-							class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-corp-blue/5"
+							class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-sm border border-line text-muted"
 						>
-							<FileText class="size-4 text-corp-blue/60" />
+							<FileText class="size-4" />
 						</span>
 						<span class="min-w-0 flex-1">
 							<span
-								class="block text-[14px] font-medium leading-snug text-[#1A1A1A] group-hover:text-corp-blue"
+								class="block font-serif text-[14px] leading-snug text-ink group-hover:text-corp-blue"
 							>
 								<HtmlRenderer html={work.title} />
 							</span>
 							{#if work.publicationYear}
-								<span class="mt-0.5 block text-xs text-corp-gray tabular-nums">
+								<span class="mt-0.5 block text-xs text-muted tabular-nums">
 									{work.publicationYear}
 								</span>
 							{/if}
@@ -65,9 +65,12 @@
 	{/if}
 
 	{#if coauthor && coauthorId}
-		<div class="mt-2 flex items-center justify-end border-t border-corp-gray/10 pt-3">
-			<a href={profileHref} class="text-xs font-semibold text-corp-blue hover:underline">
-				Ir al perfil académico de {coauthor} →
+		<div class="mt-2 flex items-center justify-end border-t border-line pt-3">
+			<a
+				href={profileHref}
+				class="text-xs text-muted underline decoration-line underline-offset-4 transition hover:text-ink hover:decoration-ink"
+			>
+				Ir al perfil académico de {coauthor}
 			</a>
 		</div>
 	{/if}

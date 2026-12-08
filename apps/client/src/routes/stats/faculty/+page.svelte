@@ -26,20 +26,20 @@
 <div class="flex flex-col">
 	{#if statsQuery.isPending}
 		<div class="flex items-center justify-center py-16">
-			<Loader class="size-6 animate-spin text-corp-gray" />
+			<Loader class="size-6 animate-spin text-muted" />
 		</div>
 	{:else if statsQuery.isError || !statsQuery.data}
 		<div class="flex flex-col items-center justify-center py-16 text-center">
 			<CircleAlert class="size-8 text-red-500" />
-			<p class="mt-3 text-sm text-corp-gray">Error al cargar las estadísticas.</p>
+			<p class="mt-3 text-sm text-muted">Error al cargar las estadísticas.</p>
 		</div>
 	{:else}
 		<div class="mb-6 flex flex-wrap items-start justify-between gap-4">
 			<div>
-				<h1 class="text-xl font-semibold text-corp-ink">
+				<h1 class="font-serif text-[26px] leading-tight text-ink sm:text-[30px]">
 					Estadísticas de la Facultad de Ingeniería
 				</h1>
-				<p class="mt-1 text-sm text-corp-gray">Detalle general de publicaciones</p>
+				<p class="mt-1 text-sm text-muted">Detalle general de publicaciones</p>
 			</div>
 			<div class="flex items-end gap-3">
 				<YearRange

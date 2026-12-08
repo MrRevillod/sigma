@@ -23,6 +23,7 @@
 	import { DateValue } from "$shared/value-objects/date.value"
 
 	import Badge from "$shared/components/ui/badge.svelte"
+	import Button from "$shared/components/ui/button.svelte"
 	import Dialog from "$shared/components/ui/dialog.svelte"
 	import HtmlRenderer from "$shared/components/ui/html-renderer.svelte"
 	import WorkAuthorsList from "./work-authors-list.svelte"
@@ -68,18 +69,16 @@
 	}
 </script>
 
-<div
-	class="flex h-[calc(100dvh-7.5rem)] flex-col overflow-hidden rounded-xl border border-corp-gray/20 bg-white"
->
-	<div class="min-h-0 flex-1 overflow-y-auto">
+<div class="flex flex-col border-y border-line">
+	<div>
 		{#if query.isPending}
 			<div class="flex h-full items-center justify-center">
-				<Loader class="size-6 animate-spin text-corp-gray" />
+				<Loader class="size-6 animate-spin text-muted" />
 			</div>
 		{:else if query.isError || !query.data}
 			<div class="flex h-full flex-col items-center justify-center px-6 text-center">
 				<CircleAlert class="size-8 text-red-500" />
-				<p class="mt-3 text-sm text-corp-gray">Error al cargar la obra.</p>
+				<p class="mt-3 text-sm text-muted">Error al cargar la obra.</p>
 			</div>
 		{:else}
 			{@const work = query.data}
@@ -101,50 +100,44 @@
 										<ArrowLeft class="size-3.5" />
 										Volver
 									</a>
-									<span class="h-3 w-px bg-corp-gray/20"></span>
+									<span class="h-3 w-px bg-line"></span>
 								{/if}
 								<Badge variant="base">{WORK_TYPE_LABELS[work.ty] ?? work.ty}</Badge>
 								{#if work.isAccepted}
-									<span
-										class="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold tracking-wide text-emerald-700 uppercase"
-									>
-										Aceptado
-									</span>
+									<Badge variant="default">Aceptado</Badge>
 								{/if}
 								{#if work.isPublished}
-									<span
-										class="inline-flex items-center rounded-full bg-corp-blue/10 px-2 py-0.5 text-[11px] font-semibold tracking-wide text-corp-blue uppercase"
-									>
-										Publicado
-									</span>
+									<Badge variant="base">Publicado</Badge>
 								{/if}
 								{#if work.publicationDate}
-									<span class="text-sm text-corp-gray tabular-nums">
+									<span class="text-sm text-muted tabular-nums">
 										{DateValue.formatDate(work.publicationDate)}
 									</span>
 								{:else if work.publicationYear}
-									<span class="text-sm text-corp-gray tabular-nums">
+									<span class="text-sm text-muted tabular-nums">
 										{work.publicationYear}
 									</span>
 								{/if}
 							</div>
 							<div class="mt-3 flex items-start justify-between gap-3">
 								<h1
-									class="min-w-0 flex-1 text-2xl font-semibold text-balance text-[#1A1A1A]"
+									class="min-w-0 flex-1 font-serif text-[26px] leading-tight text-balance text-ink sm:text-[30px]"
 								>
 									<HtmlRenderer html={work.title} />
 								</h1>
-								<button
+								<Button
+									variant="secondary"
+									size="sm"
 									type="button"
+									class="mt-0.5 shrink-0"
 									onclick={() => (viewing = false)}
-									class="mt-0.5 inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-corp-gray/20 px-3 py-1.5 text-sm font-medium text-corp-gray transition-colors hover:border-corp-blue/30 hover:text-corp-blue active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-corp-blue/30"
 								>
 									<Pencil class="size-4" />
 									Editar
-								</button>
+								</Button>
 							</div>
 							<div
-								class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-corp-gray"
+								class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted"
 							>
 								{#if work.doi}
 									<a
@@ -176,12 +169,12 @@
 							<div class="min-w-0 space-y-8">
 								<section>
 									<h2
-										class="mb-3 text-xs font-semibold tracking-widest uppercase text-corp-blue"
+										class="mb-3 flex items-baseline gap-1.5 text-[11px] font-medium tracking-[0.14em] uppercase text-muted"
 									>
 										Abstract
 										{#if work.isFieldOverridden("abstractText")}
 											<span
-												class="ml-1 text-[10px] italic font-normal text-corp-blue/60"
+												class="text-[11px] italic font-normal normal-case tracking-normal text-muted"
 												>(editado)</span
 											>
 										{/if}
@@ -190,10 +183,10 @@
 										<HtmlRenderer
 											tag="p"
 											html={work.abstractText}
-											class="text-pretty text-sm leading-relaxed text-[#1A1A1A]"
+											class="text-pretty text-sm leading-relaxed text-ink"
 										/>
 									{:else}
-										<p class="text-sm italic text-corp-gray">
+										<p class="text-sm italic text-muted">
 											No se encuentra disponible. Puedes añadirlo manualmente
 											editando esta publicación.
 										</p>
@@ -203,12 +196,10 @@
 								{#if work.authorships.length > 0}
 									<section>
 										<h2
-											class="mb-3 flex items-center gap-1.5 text-xs font-semibold tracking-widest uppercase text-corp-blue"
+											class="mb-3 flex items-center gap-1.5 text-[11px] font-medium tracking-[0.14em] uppercase text-muted"
 										>
 											Autores
-											<span
-												class="rounded-full bg-corp-gray/10 px-1.5 py-0.5 text-[10px] font-semibold text-corp-gray"
-											>
+											<span class="text-[11px] font-normal tabular-nums">
 												{work.authorships.length}
 											</span>
 										</h2>
@@ -217,23 +208,21 @@
 								{/if}
 							</div>
 
-							<aside class="mt-8 space-y-4 lg:mt-0">
+							<aside class="mt-8 space-y-5 lg:mt-0">
 								{#if work.source}
-									<section
-										class="rounded-xl border border-corp-gray/20 bg-white p-4"
-									>
+									<section class="border-t border-line pt-4">
 										<h2
-											class="mb-2 text-xs font-semibold tracking-widest uppercase text-corp-blue"
+											class="mb-2 text-[11px] font-medium tracking-[0.14em] uppercase text-muted"
 										>
 											Publicado en
 										</h2>
-										<p class="text-sm font-medium text-[#1A1A1A]">
+										<p class="text-sm font-medium text-ink">
 											{work.source.name}
 										</p>
-										<hr class="my-3 border-corp-gray/10" />
+										<hr class="my-3 border-line" />
 										<div class="flex items-center gap-2">
 											<span
-												class="text-xs font-semibold uppercase tracking-widest text-corp-blue"
+												class="text-[11px] font-medium tracking-[0.14em] uppercase text-muted"
 												>Indexación:</span
 											>
 											{#if work.journalKind.code}
@@ -245,25 +234,19 @@
 													{work.journalKind.toDisplay()}
 												</Badge>
 											{:else}
-												<span
-													class="inline-flex items-center rounded-full bg-red-100 px-2 py-0.5 text-[11px] font-semibold tracking-wide text-red-700 uppercase"
-												>
-													Sin indexar
-												</span>
+												<Badge variant="default">Sin indexar</Badge>
 											{/if}
 											{#if work.isFieldOverridden("journalKind")}
-												<span class="text-[10px] italic text-corp-blue/60">
+												<span class="text-[11px] italic text-muted">
 													(editado)
 												</span>
 											{/if}
 										</div>
 									</section>
 								{:else if work.journalKind.code || work.isFieldOverridden("journalKind")}
-									<section
-										class="rounded-xl border border-corp-gray/20 bg-white p-4"
-									>
+									<section class="border-t border-line pt-4">
 										<h2
-											class="mb-2 flex items-center gap-1.5 text-xs font-semibold tracking-widest uppercase text-corp-blue"
+											class="mb-2 flex items-center gap-1.5 text-[11px] font-medium tracking-[0.14em] uppercase text-muted"
 										>
 											<Tag class="size-3" />
 											Indexación
@@ -278,14 +261,10 @@
 													{work.journalKind.toDisplay()}
 												</Badge>
 											{:else}
-												<span
-													class="inline-flex items-center rounded-full bg-red-100 px-2 py-0.5 text-[11px] font-semibold tracking-wide text-red-700 uppercase"
-												>
-													Sin indexar
-												</span>
+												<Badge variant="default">Sin indexar</Badge>
 											{/if}
 											{#if work.isFieldOverridden("journalKind")}
-												<span class="text-[10px] italic text-corp-blue/60">
+												<span class="text-[11px] italic text-muted">
 													(editado)
 												</span>
 											{/if}
@@ -294,32 +273,28 @@
 								{/if}
 
 								{#if work.researchLineName}
-									<section
-										class="rounded-xl border border-corp-gray/20 bg-white p-4"
-									>
+									<section class="border-t border-line pt-4">
 										<h2
-											class="mb-2 text-xs font-semibold tracking-widest uppercase text-corp-blue"
+											class="mb-2 text-[11px] font-medium tracking-[0.14em] uppercase text-muted"
 										>
 											Línea de Investigación
 											{#if work.isFieldOverridden("researchLineId")}
 												<span
-													class="ml-1 text-[10px] italic font-normal text-corp-blue/60"
+													class="ml-1 text-[11px] italic font-normal normal-case tracking-normal"
 													>(editado)</span
 												>
 											{/if}
 										</h2>
-										<p class="text-sm font-medium text-[#1A1A1A]">
+										<p class="text-sm font-medium text-ink">
 											{work.researchLineName}
 										</p>
 									</section>
 								{/if}
 
 								{#if work.topics.length > 0}
-									<section
-										class="rounded-xl border border-corp-gray/20 bg-white p-4"
-									>
+									<section class="border-t border-line pt-4">
 										<h2
-											class="mb-2 flex items-center gap-1.5 text-xs font-semibold tracking-widest uppercase text-corp-blue"
+											class="mb-2 flex items-center gap-1.5 text-[11px] font-medium tracking-[0.14em] uppercase text-muted"
 										>
 											<Network class="size-3" />
 											Topics
@@ -329,23 +304,23 @@
 												<div>
 													<button
 														type="button"
-														class="flex w-full items-center gap-2 rounded-md px-1 py-0.5 text-left transition-colors hover:bg-corp-gray/5 focus-visible:ring-2 focus-visible:ring-corp-blue/30"
+														class="flex w-full items-center gap-2 py-0.5 text-left transition-colors hover:text-corp-blue focus-visible:ring-2 focus-visible:ring-corp-blue/30"
 														onclick={() => toggleTopic(t.topicId)}
 														aria-expanded={expandedTopicId ===
 															t.topicId}
 													>
 														<span
-															class="min-w-0 flex-1 truncate text-sm font-medium text-[#1A1A1A]"
+															class="min-w-0 flex-1 truncate text-sm text-ink"
 														>
 															{t.name}
 														</span>
 														<span
-															class="shrink-0 rounded-full bg-corp-blue/10 px-2 py-0.5 text-xs font-semibold text-corp-blue tabular-nums"
+															class="shrink-0 text-xs text-muted tabular-nums"
 														>
 															{(t.score * 100).toFixed(1)}%
 														</span>
 														<ChevronDown
-															class={`size-4 shrink-0 text-corp-gray transition-transform ${
+															class={`size-4 shrink-0 text-muted transition-transform ${
 																expandedTopicId === t.topicId
 																	? "rotate-180"
 																	: ""
@@ -354,30 +329,26 @@
 													</button>
 
 													{#if expandedTopicId === t.topicId}
-														<div
-															class="mt-1 rounded-md bg-corp-gray/3 p-2 text-xs"
-														>
+														<div class="mt-1 text-xs">
 															<div class="flex items-center gap-1.5">
 																<FolderOpen
-																	class="size-3.5 shrink-0 text-corp-gray/60"
+																	class="size-3.5 shrink-0 text-muted"
 																/>
-																<span
-																	class="truncate text-corp-gray"
-																>
+																<span class="truncate text-muted">
 																	{t.domainName}
 																</span>
 															</div>
 															<div
-																class="ml-1.5 mt-1 space-y-1 border-l border-corp-gray/15 pl-3"
+																class="ml-1.5 mt-1 space-y-1 border-l border-line pl-3"
 															>
 																<div
 																	class="flex items-center gap-1.5"
 																>
 																	<Folder
-																		class="size-3.5 shrink-0 text-corp-gray/60"
+																		class="size-3.5 shrink-0 text-muted"
 																	/>
 																	<span
-																		class="truncate text-corp-gray"
+																		class="truncate text-muted"
 																	>
 																		{t.fieldName}
 																	</span>
@@ -386,10 +357,10 @@
 																	class="flex items-center gap-1.5"
 																>
 																	<Folder
-																		class="size-3.5 shrink-0 text-corp-gray/60"
+																		class="size-3.5 shrink-0 text-muted"
 																	/>
 																	<span
-																		class="truncate text-corp-gray"
+																		class="truncate text-muted"
 																	>
 																		{t.subfieldName}
 																	</span>
@@ -401,7 +372,7 @@
 																		class="size-3.5 shrink-0 text-corp-blue/70"
 																	/>
 																	<span
-																		class="truncate font-medium text-[#1A1A1A]"
+																		class="truncate font-medium text-ink"
 																	>
 																		{t.name}
 																	</span>
@@ -416,27 +387,21 @@
 								{/if}
 
 								{#if work.keywords.length > 0}
-									<section
-										class="rounded-xl border border-corp-gray/20 bg-white p-4"
-									>
+									<section class="border-t border-line pt-4">
 										<h2
-											class="mb-2 flex items-center gap-1.5 text-xs font-semibold tracking-widest uppercase text-corp-blue"
+											class="mb-2 flex items-center gap-1.5 text-[11px] font-medium tracking-[0.14em] uppercase text-muted"
 										>
 											<Tag class="size-3" />
 											Keywords
 										</h2>
 										<div class="flex flex-wrap gap-1.5">
 											{#each work.keywords as k (k.keywordId)}
-												<span
-													class="inline-flex items-center gap-1 rounded-full bg-corp-gray/10 px-2.5 py-1 text-xs text-corp-gray"
-												>
+												<Badge variant="default">
 													{k.name}
-													<span
-														class="tabular-nums text-[10px] text-corp-gray/70"
-													>
+													<span class="ml-1 tabular-nums text-muted">
 														{(k.score * 100).toFixed(0)}%
 													</span>
-												</span>
+												</Badge>
 											{/each}
 										</div>
 									</section>
@@ -463,35 +428,31 @@
 	</div>
 
 	{#if query.data && !viewing}
-		<div class="shrink-0 border-t border-corp-gray/10 bg-white px-5 py-3">
+		<div class="shrink-0 border-t border-line bg-paper px-5 py-3">
 			<div class="flex flex-wrap items-center justify-end gap-2">
-				<button
+				<Button
+					variant="secondary"
 					type="button"
+					class="border-red-200 text-red-600 hover:border-red-300 hover:bg-red-50"
 					onclick={() => (showRestoreConfirm = true)}
 					disabled={isSaving}
-					class="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-red-200 px-3 py-1.5 text-sm font-medium text-red-600 transition-colors hover:border-red-300 hover:bg-red-50 active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-red-600/30 disabled:pointer-events-none disabled:opacity-50"
 				>
 					<RotateCcw class="size-4" />
 					Restaurar originales
-				</button>
-				<button
+				</Button>
+				<Button
+					variant="secondary"
 					type="button"
 					onclick={() => (viewing = true)}
 					disabled={isSaving}
-					class="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-corp-gray/20 px-3 py-1.5 text-sm font-medium text-corp-gray transition-colors hover:border-corp-gray/40 hover:text-[#1A1A1A] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-corp-gray/20 disabled:pointer-events-none disabled:opacity-50"
 				>
 					<X class="size-4" />
 					Cancelar
-				</button>
-				<button
-					type="button"
-					onclick={() => editSubmit?.()}
-					disabled={isSaving}
-					class="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-corp-blue px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-corp-blue/90 active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-corp-blue/30 disabled:pointer-events-none disabled:opacity-60"
-				>
+				</Button>
+				<Button type="button" onclick={() => editSubmit?.()} disabled={isSaving}>
 					<Check class="size-4" />
 					{isSaving ? "Guardando…" : "Guardar y volver al perfil"}
-				</button>
+				</Button>
 			</div>
 		</div>
 	{/if}
@@ -504,34 +465,26 @@
 	class="max-w-md"
 >
 	<div class="flex items-start gap-3">
-		<div class="flex size-9 shrink-0 items-center justify-center rounded-full bg-red-50">
+		<div class="flex size-9 shrink-0 items-center justify-center rounded-sm bg-red-50">
 			<TriangleAlert class="size-4.5 text-red-600" />
 		</div>
 		<div>
-			<p class="text-sm text-[#1A1A1A]">
+			<p class="text-sm text-ink">
 				Se descartarán todos los cambios manuales y la obra volverá a mostrar sus valores
 				originales.
 			</p>
-			<p class="mt-1 text-xs text-corp-gray">
+			<p class="mt-1 text-xs text-muted">
 				Si luego quieres volver a editar, podrás hacerlo desde el botón "Editar".
 			</p>
 		</div>
 	</div>
 	<div class="mt-5 flex justify-end gap-2">
-		<button
-			type="button"
-			onclick={() => (showRestoreConfirm = false)}
-			class="inline-flex items-center rounded-lg border border-corp-gray/20 px-3 py-1.5 text-sm font-medium text-corp-gray transition-colors hover:border-corp-gray/40 hover:text-[#1A1A1A] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-corp-gray/20"
-		>
+		<Button variant="secondary" type="button" onclick={() => (showRestoreConfirm = false)}>
 			Cancelar
-		</button>
-		<button
-			type="button"
-			onclick={confirmRestore}
-			class="inline-flex items-center gap-1.5 rounded-lg bg-red-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-red-700 active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-red-600/30"
-		>
+		</Button>
+		<Button variant="danger" type="button" onclick={confirmRestore}>
 			<RotateCcw class="size-4" />
 			Restaurar
-		</button>
+		</Button>
 	</div>
 </Dialog>

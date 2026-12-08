@@ -161,13 +161,35 @@
 	>
 </svelte:head>
 
-<div>
+<div class="mx-auto max-w-[1200px]">
+	<header class="mb-6">
+		<h1 class="font-serif text-[26px] leading-tight text-ink sm:text-[30px]">Configuración</h1>
+		<p class="mt-1 text-sm text-muted">
+			Catálogos y parámetros que gobiernan la administración académica.
+		</p>
+	</header>
+
+	<nav class="mb-8 flex flex-wrap gap-x-6 border-b border-line">
+		{#each CONFIG_TABS as tab (tab.id)}
+			<a
+				href={tab.href}
+				class="-mb-px border-b-2 pb-2.5 text-sm transition-colors {activeTab === tab.id
+					? 'border-corp-blue font-medium text-ink'
+					: 'border-transparent text-muted hover:text-ink'}"
+			>
+				{tab.label}
+			</a>
+		{/each}
+	</nav>
+
 	{#if activeTab === "categories"}
 		<div>
-			<div class="mb-6 flex items-center justify-between">
+			<div class="mb-4 flex items-end justify-between gap-4 border-b border-line pb-3">
 				<div>
-					<h2 class="text-base font-semibold text-corp-ink">Categorías Académicas</h2>
-					<p class="mt-1 text-sm text-corp-gray">
+					<h2 class="text-[11px] font-medium tracking-[0.14em] uppercase text-muted">
+						Categorías académicas
+					</h2>
+					<p class="mt-1.5 text-sm text-muted">
 						Gestiona las categorías académicas por planta.
 					</p>
 				</div>
@@ -179,7 +201,7 @@
 
 			{#if categoriesQuery.isPending}
 				<div class="flex items-center justify-center py-16">
-					<Loader class="size-6 animate-spin text-corp-gray" />
+					<Loader class="size-6 animate-spin text-muted" />
 				</div>
 			{:else}
 				<DataTable
@@ -196,10 +218,12 @@
 		/>
 	{:else if activeTab === "options"}
 		<div>
-			<div class="mb-6 flex items-center justify-between">
+			<div class="mb-4 flex items-end justify-between gap-4 border-b border-line pb-3">
 				<div>
-					<h2 class="text-base font-semibold text-corp-ink">Opciones de Categoría</h2>
-					<p class="mt-1 text-sm text-corp-gray">
+					<h2 class="text-[11px] font-medium tracking-[0.14em] uppercase text-muted">
+						Opciones de categoría
+					</h2>
+					<p class="mt-1.5 text-sm text-muted">
 						Gestiona las opciones válidas por categoría.
 					</p>
 				</div>
@@ -211,7 +235,7 @@
 
 			{#if optionsQuery.isPending}
 				<div class="flex items-center justify-center py-16">
-					<Loader class="size-6 animate-spin text-corp-gray" />
+					<Loader class="size-6 animate-spin text-muted" />
 				</div>
 			{:else}
 				<DataTable data={optionsQuery.data ?? []} columns={optionColumns} pageSize={10} />
@@ -221,10 +245,12 @@
 		<OptionDialog bind:open={showCreateOption} onClose={() => (showCreateOption = false)} />
 	{:else if activeTab === "positions"}
 		<div>
-			<div class="mb-6 flex items-center justify-between">
+			<div class="mb-4 flex items-end justify-between gap-4 border-b border-line pb-3">
 				<div>
-					<h2 class="text-base font-semibold text-corp-ink">Cargos Laborales</h2>
-					<p class="mt-1 text-sm text-corp-gray">
+					<h2 class="text-[11px] font-medium tracking-[0.14em] uppercase text-muted">
+						Cargos laborales
+					</h2>
+					<p class="mt-1.5 text-sm text-muted">
 						Gestiona los cargos laborales de los académicos.
 					</p>
 				</div>
@@ -236,7 +262,7 @@
 
 			{#if positionsQuery.isPending}
 				<div class="flex items-center justify-center py-16">
-					<Loader class="size-6 animate-spin text-corp-gray" />
+					<Loader class="size-6 animate-spin text-muted" />
 				</div>
 			{:else}
 				<DataTable
@@ -252,18 +278,18 @@
 			onClose={() => (showCreatePosition = false)}
 		/>
 	{:else}
-		<div class="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2">
-			<div class="flex flex-col rounded-xl border border-corp-gray/20 bg-white p-6">
+		<div class="grid grid-cols-1 items-stretch border-y border-line lg:grid-cols-2">
+			<section class="flex flex-col py-6 lg:pr-8">
 				<div
-					class="mb-6 flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-corp-blue"
+					class="mb-5 flex items-center gap-2 text-[11px] font-medium tracking-[0.14em] uppercase text-muted"
 				>
-					<Settings class="size-4 text-corp-blue" />
+					<Settings class="size-3.5" />
 					Jornada Completa Equivalente (JCE)
 				</div>
 
 				{#if configQuery.isPending}
 					<div class="flex flex-1 items-center justify-center py-8">
-						<Loader class="size-6 animate-spin text-corp-gray" />
+						<Loader class="size-6 animate-spin text-muted" />
 					</div>
 				{:else}
 					<Form
@@ -272,7 +298,7 @@
 						onsubmit={(output) => updateConfig.mutate(output)}
 					>
 						<div class="flex flex-1 flex-col">
-							<p class="text-sm leading-relaxed text-corp-gray">
+							<p class="text-sm leading-relaxed text-muted">
 								Horas de la jornada completa equivalente. Define el máximo permitido
 								para la carga de cada académico. Cambiar este valor no re-escala los
 								registros existentes.
@@ -300,23 +326,25 @@
 						</div>
 					</Form>
 				{/if}
-			</div>
+			</section>
 
-			<div class="flex flex-col rounded-xl border border-corp-gray/20 bg-white p-6">
+			<section
+				class="flex flex-col border-t border-line py-6 lg:border-l lg:border-t-0 lg:pl-8"
+			>
 				<div
-					class="mb-6 flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-corp-blue"
+					class="mb-5 flex items-center gap-2 text-[11px] font-medium tracking-[0.14em] uppercase text-muted"
 				>
-					<Send class="size-4 text-corp-blue" />
+					<Send class="size-3.5" />
 					Códigos de edición de perfil
 				</div>
 
 				<div class="flex flex-1 flex-col">
-					<p class="text-sm leading-relaxed text-corp-gray">
+					<p class="text-sm leading-relaxed text-muted">
 						Los códigos son de un solo uso y permiten a los académicos solicitar un
 						enlace de edición de su perfil. El sistema mantiene aproximadamente 10
 						códigos vigentes por académico y se envían por correo electrónico.
 					</p>
-					<p class="mt-3 text-xs text-corp-gray/70">
+					<p class="mt-3 text-xs text-muted">
 						Cada envío genera o completa los códigos vigentes del académico.
 					</p>
 
@@ -335,7 +363,7 @@
 						</Button>
 					</div>
 				</div>
-			</div>
+			</section>
 		</div>
 	{/if}
 </div>
@@ -346,12 +374,12 @@
 	description="Usa esta función para permitir que todos los académicos editen su perfil de forma segura."
 >
 	<div class="space-y-4">
-		<div class="rounded-lg bg-corp-blue/5 p-4">
-			<p class="text-sm text-corp-ink">
+		<div class="rounded-sm border border-line bg-paper-deep p-4">
+			<p class="text-sm text-ink">
 				Se enviará un <strong>código de 8 caracteres</strong> al correo de cada académico. Con
 				este código, podrán generar enlaces temporales para editar:
 			</p>
-			<ul class="mt-3 space-y-1 text-xs text-corp-gray">
+			<ul class="mt-3 space-y-1 text-xs text-muted">
 				<li class="flex items-start gap-2">
 					<span class="mt-1.5 inline-block size-1.5 shrink-0 rounded-full bg-corp-blue"
 					></span>
@@ -370,7 +398,7 @@
 			</ul>
 		</div>
 
-		<p class="text-xs text-corp-gray">
+		<p class="text-xs text-muted">
 			Cada académico recibirá su código personalizado por correo. Esta es una forma segura de
 			delegación sin dar acceso directo a la plataforma.
 		</p>
@@ -411,12 +439,12 @@
 {#snippet actionsCell(_: Record<string, never>)}
 	<div class="flex items-center gap-1">
 		<button
-			class="flex size-8 items-center justify-center rounded-lg text-corp-gray transition-colors hover:bg-corp-gray/5 hover:text-corp-ink"
+			class="flex size-8 items-center justify-center rounded-sm text-muted transition-colors hover:bg-paper-deep hover:text-ink"
 		>
 			<Pencil class="size-4" />
 		</button>
 		<button
-			class="flex size-8 items-center justify-center rounded-lg text-corp-gray transition-colors hover:bg-red-50 hover:text-red-600"
+			class="flex size-8 items-center justify-center rounded-sm text-muted transition-colors hover:text-red-600"
 		>
 			<Trash2 class="size-4" />
 		</button>

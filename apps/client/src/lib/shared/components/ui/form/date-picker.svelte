@@ -78,23 +78,23 @@
 		maxValue={maxDate}
 	>
 		<DatePicker.Input
-			class="flex h-10 w-full cursor-text select-none items-center rounded-lg border bg-white px-3 text-sm text-[#1A1A1A] outline-none transition-colors focus-within:border-corp-blue/50 focus-within:ring-2 focus-within:ring-corp-blue/10 {errors
+			class="flex h-9 w-full cursor-text select-none items-center rounded-sm border bg-paper px-3 text-sm text-ink outline-none transition-colors focus-within:border-corp-blue focus-within:ring-2 focus-within:ring-corp-blue/10 {errors
 				? 'border-red-500'
-				: 'border-corp-gray/20'}"
+				: 'border-line'}"
 		>
 			{#snippet children({ segments })}
 				{#each segments as { part, value }, i (part + i)}
 					<div class="inline-block select-none">
 						<DatePicker.Segment
 							{part}
-							class="rounded px-0.5 outline-none focus:bg-corp-blue/10 focus:text-corp-blue aria-[valuetext=Empty]:text-corp-gray/50"
+							class="rounded px-0.5 outline-none focus:bg-corp-blue/10 focus:text-corp-blue aria-[valuetext=Empty]:text-muted"
 						>
 							{value}
 						</DatePicker.Segment>
 					</div>
 				{/each}
 				<DatePicker.Trigger
-					class="ml-auto flex size-7 shrink-0 items-center justify-center rounded-md text-corp-gray/50 transition-colors hover:bg-corp-gray/5 hover:text-corp-gray/80"
+					class="ml-auto flex size-7 shrink-0 items-center justify-center rounded-sm text-muted transition-colors hover:bg-paper-deep hover:text-ink"
 				>
 					<CalendarIcon class="size-4" />
 				</DatePicker.Trigger>
@@ -104,16 +104,16 @@
 		<DatePicker.Portal>
 			<DatePicker.Content
 				sideOffset={6}
-				class="z-50 rounded-xl border border-corp-gray/20 bg-white p-3 shadow-lg"
+				class="z-50 rounded-sm border border-line bg-paper p-3 shadow-lg"
 			>
 				<DatePicker.Calendar>
 					{#snippet children({ months, weekdays })}
 						<DatePicker.Header class="flex items-center justify-between gap-2">
 							<DatePicker.MonthSelect
-								class="flex-1 rounded-lg border border-corp-gray/20 px-2 py-1.5 text-sm text-[#1A1A1A] outline-none transition-colors focus:border-corp-blue/50 focus:ring-2 focus:ring-corp-blue/10"
+								class="flex-1 rounded-sm border border-line px-2 py-1.5 text-sm text-ink outline-none transition-colors focus:border-corp-blue focus:ring-2 focus:ring-corp-blue/10"
 							/>
 							<DatePicker.YearSelect
-								class="w-20 rounded-lg border border-corp-gray/20 px-2 py-1.5 text-sm text-[#1A1A1A] outline-none transition-colors focus:border-corp-blue/50 focus:ring-2 focus:ring-corp-blue/10"
+								class="w-20 rounded-sm border border-line px-2 py-1.5 text-sm text-ink outline-none transition-colors focus:border-corp-blue focus:ring-2 focus:ring-corp-blue/10"
 							/>
 						</DatePicker.Header>
 
@@ -123,7 +123,7 @@
 									<DatePicker.GridRow class="mb-1 flex">
 										{#each weekdays as day (day)}
 											<DatePicker.HeadCell
-												class="flex size-8 items-center justify-center text-xs font-normal text-corp-gray/60"
+												class="flex size-8 items-center justify-center text-[11px] font-normal text-muted"
 											>
 												{day.slice(0, 2)}
 											</DatePicker.HeadCell>
@@ -140,7 +140,7 @@
 													class="relative flex size-8 items-center justify-center p-0 text-sm"
 												>
 													<DatePicker.Day
-														class="inline-flex size-7 items-center justify-center rounded-md text-sm text-[#1A1A1A] transition-colors hover:bg-corp-blue/5 data-disabled:text-corp-gray/30 data-selected:bg-corp-blue data-selected:text-white data-focused:ring-1 data-focused:ring-corp-blue/30 data-focused:ring-inset focus-visible:outline-none"
+														class="inline-flex size-7 items-center justify-center rounded-sm text-sm text-ink transition-colors hover:bg-paper-deep data-disabled:text-muted/40 data-selected:bg-corp-blue data-selected:text-white data-focused:ring-1 data-focused:ring-corp-blue/30 data-focused:ring-inset focus-visible:outline-none"
 													/>
 												</DatePicker.Cell>
 											{/each}

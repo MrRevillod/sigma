@@ -41,14 +41,14 @@
 </script>
 
 {#if allYears.length === 0}
-	<p class="py-8 text-center text-sm text-corp-gray">Sin datos para mostrar.</p>
+	<p class="py-8 text-center text-sm text-muted">Sin datos para mostrar.</p>
 {:else}
 	<LineChart
 		data={wideData}
 		x="year"
 		series={[
 			{ key: "wos", color: "#0075B4", label: "WoS" },
-			{ key: "scopus", color: "#C9A500", label: "Scopus" },
+			{ key: "scopus", color: "#8A6D00", label: "Scopus" },
 		]}
 		height={320}
 		padding={{ left: 50, right: 20, bottom: 50, top: 10 }}
@@ -60,8 +60,19 @@
 		points={true}
 		props={{
 			tooltip: { header: { format: "none" } },
-			xAxis: { ticks: allYears.length, format: (d: number) => String(d) },
-			yAxis: { ticks: yTicks, format: (d: number) => String(d) },
+			xAxis: {
+				ticks: allYears.length,
+				format: (d: number) => String(d),
+				stroke: "#E7E5E0",
+				fill: "#5F5D57",
+			},
+			yAxis: {
+				ticks: yTicks,
+				format: (d: number) => String(d),
+				stroke: "#E7E5E0",
+				fill: "#5F5D57",
+				grid: { stroke: "#E7E5E0", strokeWidth: 1 },
+			},
 		}}
 	/>
 {/if}

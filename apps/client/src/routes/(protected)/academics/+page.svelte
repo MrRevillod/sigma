@@ -8,7 +8,7 @@
 	import { toast } from "svelte-sonner"
 	import { useSearchParams } from "runed/kit"
 	import { createColumnHelper } from "@tanstack/svelte-table"
-	import { Loader, CircleAlert, TriangleAlert } from "@lucide/svelte"
+	import { Loader, CircleAlert, TriangleAlert, Plus, Upload } from "@lucide/svelte"
 	import { queryClient, useMutation, useQuery } from "$shared/http/tanstack"
 
 	import { FullName } from "$shared/value-objects/full-name.value"
@@ -31,7 +31,7 @@
 		categoryId: v.optional(v.fallback(v.string(), ""), ""),
 		planta: v.optional(v.fallback(v.string(), ""), ""),
 		option: v.optional(v.fallback(v.string(), ""), ""),
-		includeUnlinked: v.optional(v.fallback(v.string(), ""), ""),
+		includeUnlinked: v.optional(v.boolean(), false),
 	})
 
 	const params = useSearchParams(searchParamsSchema, {
@@ -47,9 +47,9 @@
 	const careersQuery = useQuery(() => ({
 		queryKey: ["careers", params.departmentId],
 		queryFn: () =>
-			careerService.list(
-				params.departmentId ? { department_id: params.departmentId } : undefined,
-			),
+			params.departmentId
+				? careerService.list({ department_id: params.departmentId })
+				: Promise.resolve([]),
 	}))
 
 	const categoriesQuery = useQuery(() => ({
@@ -64,18 +64,19 @@
 		...(params.categoryId && { categoryId: params.categoryId }),
 		...(params.planta && { planta: params.planta as GetAcademicsParams["planta"] }),
 		...(params.option && { option: params.option as GetAcademicsParams["option"] }),
-		...(params.includeUnlinked === "true" && { includeUnlinked: true }),
+		...(params.includeUnlinked && { includeUnlinked: true }),
 	})
 
-	const showUnlinked = $derived(params.includeUnlinked === "true")
+	const showUnlinked = $derived(params.includeUnlinked)
 
 	function toggleUnlinked() {
-		params.includeUnlinked = showUnlinked ? "" : "true"
+		params.includeUnlinked = !showUnlinked
 	}
 
 	let showCreateDialog = $state(false)
 	let importResult = $state<ImportResult | null>(null)
 	let showImportErrors = $state(false)
+	let fileInput = $state<HTMLInputElement | null>(null)
 
 	function clearFilters() {
 		params.reset()
@@ -133,44 +134,111 @@
 	])
 </script>
 
-<div class="mx-auto flex h-full max-w-[1600px] flex-col px-4 py-8 sm:px-6 lg:px-8">
-	<div class="flex min-h-0 flex-1 gap-8">
-		<AcademicsFilters
-			bind:search={params.search}
-			bind:deptFilter={params.departmentId}
-			bind:careerFilter={params.careerId}
-			bind:catFilter={params.categoryId}
-			bind:plantaFilter={params.planta}
-			bind:optionFilter={params.option}
-			departments={departmentsQuery.data}
-			careers={careersQuery.data}
-			categories={categoriesQuery.data}
-			onClear={clearFilters}
-			onCreate={() => (showCreateDialog = true)}
-			onImport={(file) => importMutation.mutate(file)}
-			{showUnlinked}
-			onToggleUnlinked={toggleUnlinked}
-		/>
+{#snippet academicCard(row: Academic)}
+	<div class="flex items-start justify-between gap-3">
+		<p class="font-medium text-[16px] leading-snug text-ink">
+			{FullName.of(row.names, row.paternalSurname, row.maternalSurname).format()}
+		</p>
+		{#if row.isUnlinked}
+			<span
+				class="shrink-0 rounded-sm border border-line px-2 py-0.5 text-[11px] tracking-wide text-muted uppercase"
+			>
+				Desvinculado
+			</span>
+		{/if}
+	</div>
+	<p class="mt-1 text-[12px] text-muted">{row.department}</p>
+	<div class="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-[12px]">
+		<div>
+			<p class="text-[11px] tracking-[0.14em] text-muted uppercase">Categoría</p>
+			<p class="text-ink">{row.category}</p>
+		</div>
+		<div>
+			<p class="text-[11px] tracking-[0.14em] text-muted uppercase">Planta</p>
+			<p class="text-ink">{row.planta.toDisplay()} · {row.option.toDisplay()}</p>
+		</div>
+	</div>
+	<p class="mt-2 break-all text-[12px] text-muted">{row.orcid ?? "Sin ORCID"}</p>
+{/snippet}
 
-		<main class="min-w-0 flex-1 overflow-y-auto">
-			{#if query.isPending}
-				<div class="flex items-center justify-center py-16">
-					<Loader class="size-6 animate-spin text-corp-gray" />
-				</div>
-			{:else if query.isError}
-				<div class="flex flex-col items-center justify-center py-16 text-center">
-					<CircleAlert class="size-8 text-red-500" />
-					<p class="mt-3 text-sm text-corp-gray">Error al cargar los académicos.</p>
-				</div>
-			{:else}
+<div class="mx-auto max-w-6xl px-6 py-8">
+	<header class="flex flex-col gap-4 pb-6 sm:flex-row sm:items-end sm:justify-between">
+		<div>
+			<h1 class="font-serif text-[32px] leading-tight tracking-[-0.01em] text-ink">
+				Académicos
+			</h1>
+			<p class="mt-3 text-[14px] leading-relaxed text-muted">
+				Cuerpo académico de la Facultad de Ingeniería. Gestiona perfiles, categorías y
+				vinculaciones.
+			</p>
+		</div>
+
+		<div class="flex flex-wrap gap-2">
+			<Button
+				variant="secondary"
+				onclick={() => fileInput?.click()}
+				disabled={importMutation.isPending}
+			>
+				<Upload class="size-4" />
+				Importar CSV
+			</Button>
+			<Button onclick={() => (showCreateDialog = true)}>
+				<Plus class="size-4" />
+				Crear académico
+			</Button>
+			<input
+				type="file"
+				accept=".csv"
+				class="hidden"
+				bind:this={fileInput}
+				onchange={(e) => {
+					const input = e.target as HTMLInputElement
+					const file = input.files?.[0]
+					if (file) importMutation.mutate(file)
+					input.value = ""
+				}}
+			/>
+		</div>
+	</header>
+
+	<AcademicsFilters
+		bind:search={params.search}
+		bind:deptFilter={params.departmentId}
+		bind:careerFilter={params.careerId}
+		bind:catFilter={params.categoryId}
+		bind:plantaFilter={params.planta}
+		bind:optionFilter={params.option}
+		departments={departmentsQuery.data}
+		careers={careersQuery.data}
+		categories={categoriesQuery.data}
+		onClear={clearFilters}
+		{showUnlinked}
+		onToggleUnlinked={toggleUnlinked}
+	/>
+
+	<section aria-label="Listado de académicos">
+		{#if query.isPending}
+			<div class="flex items-center justify-center py-16">
+				<Loader class="size-6 animate-spin text-muted" />
+			</div>
+		{:else if query.isError}
+			<div class="flex flex-col items-center justify-center py-16 text-center">
+				<CircleAlert class="size-8 text-red-500" />
+				<p class="mt-3 text-sm text-muted">Error al cargar los académicos.</p>
+			</div>
+		{:else}
+			{#key showUnlinked}
 				<DataTable
 					data={query.data ?? []}
 					{columns}
+					pageSize={30}
+					moreLabel="Mostrar más académicos"
+					mobileCard={academicCard}
 					onRowClick={(row: Academic) => void goto(`/academics/${row.id}`)}
 				/>
-			{/if}
-		</main>
-	</div>
+			{/key}
+		{/if}
+	</section>
 </div>
 
 <AcademicCreateDialog bind:open={showCreateDialog} onClose={() => (showCreateDialog = false)} />
@@ -184,7 +252,7 @@
 	>
 		<div class="max-h-[60vh] overflow-y-auto pr-1">
 			<div
-				class="mb-3 flex items-center gap-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700"
+				class="mb-3 flex items-center gap-2 rounded-sm border border-line bg-paper-deep px-3 py-2 text-sm text-ink"
 			>
 				<TriangleAlert class="size-4 shrink-0" />
 				<p>
@@ -194,11 +262,11 @@
 			</div>
 			<ul class="space-y-3">
 				{#each importResult.errors as error (error.row)}
-					<li class="rounded-lg border border-corp-gray/15 bg-gray-50 p-3">
-						<p class="text-xs font-semibold tracking-wide text-corp-gray uppercase">
+					<li class="rounded-sm border border-line bg-paper-deep p-3">
+						<p class="text-[11px] font-medium tracking-[0.14em] text-muted uppercase">
 							Fila {error.row + 1}
 						</p>
-						<ul class="mt-1.5 list-inside list-disc space-y-0.5 text-sm text-[#1A1A1A]">
+						<ul class="mt-1.5 list-inside list-disc space-y-0.5 text-sm text-ink">
 							{#each error.reasons as reason (reason)}
 								<li>{reason}</li>
 							{/each}

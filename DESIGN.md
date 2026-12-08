@@ -1,7 +1,7 @@
 ---
 version: alpha
-name: UCT Academic Platform
-description: Sistema de gestión académica UCT
+name: Publicaciones Académicas UCT
+description: Sistema de gestión y análisis de publicaciones académicas de la Facultad de Ingeniería
 
 colors:
   primary: "#0075B4"
@@ -17,13 +17,13 @@ typography:
     fontWeight: 600
     lineHeight: 1.3
   section-title:
-    fontSize: 0.75rem
+    fontSize: 0.6875rem
     fontWeight: 600
     letterSpacing: 0.05em
     textTransform: uppercase
     color: "{colors.corp-blue}"
   label:
-    fontSize: 0.75rem
+    fontSize: 0.6875rem
     fontWeight: 500
     letterSpacing: 0.025em
     textTransform: uppercase
@@ -39,8 +39,8 @@ typography:
     fontSize: 0.75rem
     fontWeight: 400
   badge-label:
-    fontSize: 0.75rem
-    fontWeight: 600
+    fontSize: 0.6875rem
+    fontWeight: 500
     letterSpacing: 0.025em
 
 rounded:
@@ -137,3 +137,41 @@ Dos columnas asimétricas en perfil académico:
 ## Components
 
 Los componentes se modelan según los bloques observados en `academics/[id]/+page.svelte`. Cada badge y dot de timeline tiene variante base/advanced separada para permitir colores distintos. Hover states se expresan como entradas separadas (e.g. `back-link-hover`).
+
+## Diseño editorial
+
+La app completa comparte un lenguaje editorial: portada, catálogo, fichas, perfiles, cifras y administración.
+
+### Rutas
+
+- `/`: landing del sistema.
+- `/works`: catálogo con filtros editoriales.
+- `/works/[id]`: ficha de la publicación.
+- `/public/academics*`: directorio y perfiles.
+- `/stats`: cifras.
+- `/academics`, `/admin`, `/login`: gestión, con el mismo header y superficies.
+
+### Tipografía
+
+- **Libertinus Serif** (self-hosted en `static/fonts`) para identidad, titulares H1/H2 y lectura: marca, títulos de artículo/hero, abstract, “Acerca de”, cita y títulos del manual; la prosa del manual usa la fuente normal de la interfaz.
+- **Vista Sans** para navegación, datos, cifras, tablas, metadatos, filtros, formularios y controles. Pesos reales 300/400/500/700; sin 600 sintético.
+- Etiquetas funcionales **11px**; metadatos y keywords **12px**; titulares 38/32/22/17.
+- Header: título de 26px y descriptor de 11px.
+
+### Tokens
+
+- `paper #FCFCFB`, `paper-deep #F6F6F3`, `ink #1A1A1A`, `line #E7E5E0`, `muted #5F5D57`.
+- `gold-ink #8A6D00` para texto y líneas; `#C9A500` solo para rellenos, puntos y marcas.
+- `corp-blue-deep #005C8F` para texto sobre tintes azules.
+- Azul corporativo como acento.
+
+### Reglas
+
+- Hairlines de 1 px, sin sombras salvo diálogos.
+- Radios de 0–4 px; píldoras solo en badges.
+- Medida de lectura de 68ch.
+- Serif para titulares y lectura; sans para datos, cifras y controles.
+- Masthead institucional único: 76px, logo 44px, título 26px, descriptor 11px y nav 13px; `Administración`/`Salir` con sesión.
+- Tablas sin cebra, cabeceras transparentes y números tabulares.
+- Formularios con borde hairline, fondo papel y foco azul.
+- Sin flechas de texto ni placeholders de etapas futuras.

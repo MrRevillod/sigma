@@ -10,6 +10,7 @@
 	import { createColumnHelper } from "@tanstack/svelte-table"
 	import { Loader, CircleAlert, Plus } from "@lucide/svelte"
 
+	import Button from "$shared/components/ui/button.svelte"
 	import DataTable from "$shared/components/ui/data-table.svelte"
 	import UserDialog from "$auth/components/user-dialog.svelte"
 
@@ -59,17 +60,24 @@
 	]
 </script>
 
-<div>
-	<div class="mb-4 flex items-center justify-between">
-		<div class="relative flex-1 max-w-sm">
+<div class="mx-auto max-w-[1200px]">
+	<header class="mb-6">
+		<h1 class="font-serif text-[26px] leading-tight text-ink sm:text-[30px]">Usuarios</h1>
+		<p class="mt-1 text-sm text-muted">
+			Cuentas con acceso a la administración de la plataforma.
+		</p>
+	</header>
+
+	<div class="mb-4 flex items-end justify-between gap-4 border-b border-line pb-3">
+		<div class="relative w-full max-w-sm">
 			<input
 				type="text"
 				bind:value={search}
 				placeholder="Buscar usuarios..."
-				class="h-10 w-full rounded-lg border border-corp-gray/20 bg-white pl-10 pr-3 text-sm text-[#1A1A1A] outline-none transition-colors placeholder:text-corp-gray/50 focus:border-corp-blue/50 focus:ring-2 focus:ring-corp-blue/10"
+				class="h-9 w-full rounded-sm border border-line bg-paper pl-9 pr-3 text-sm text-ink outline-none transition-colors placeholder:text-muted focus:border-corp-blue focus:ring-2 focus:ring-corp-blue/10"
 			/>
 			<svg
-				class="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-corp-gray/50"
+				class="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted"
 				fill="none"
 				stroke="currentColor"
 				stroke-width="2"
@@ -79,23 +87,20 @@
 				<path d="m21 21-4.3-4.3" />
 			</svg>
 		</div>
-		<button
-			class="inline-flex items-center gap-1.5 rounded-lg bg-corp-blue px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-corp-blue/90 active:scale-95"
-			onclick={openCreate}
-		>
+		<Button onclick={openCreate}>
 			<Plus class="size-4" />
 			Crear usuario
-		</button>
+		</Button>
 	</div>
 
 	{#if usersQuery.isPending}
 		<div class="flex items-center justify-center py-16">
-			<Loader class="size-6 animate-spin text-corp-gray" />
+			<Loader class="size-6 animate-spin text-muted" />
 		</div>
 	{:else if usersQuery.isError}
 		<div class="flex flex-col items-center justify-center py-16 text-center">
 			<CircleAlert class="size-8 text-red-500" />
-			<p class="mt-3 text-sm text-corp-gray">Error al cargar los usuarios.</p>
+			<p class="mt-3 text-sm text-muted">Error al cargar los usuarios.</p>
 		</div>
 	{:else}
 		<DataTable data={users} {columns} onRowClick={(u: User) => openEdit(u)} />

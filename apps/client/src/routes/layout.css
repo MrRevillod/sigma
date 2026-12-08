@@ -32,6 +32,38 @@
 	font-display: swap;
 }
 
+@font-face {
+	font-family: "Libertinus Serif";
+	src: url("/fonts/libertinus-serif-regular.woff2") format("woff2");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Libertinus Serif";
+	src: url("/fonts/libertinus-serif-italic.woff2") format("woff2");
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Libertinus Serif";
+	src: url("/fonts/libertinus-serif-semibold.woff2") format("woff2");
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Libertinus Serif";
+	src: url("/fonts/libertinus-serif-bold.woff2") format("woff2");
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
 @theme {
 	--color-corp-white: #ffffff;
 	--color-corp-gray: #878787;
@@ -39,13 +71,46 @@
 	--color-corp-gold: #c9a500;
 	--color-corp-blue: #0075b4;
 	--color-corp-ink: #1a1a1a;
+
+	/* Capa editorial */
+	--color-paper: #fcfcfb;
+	--color-paper-deep: #f6f6f3;
+	--color-ink: #1a1a1a;
+	--color-line: #e7e5e0;
+	--color-muted: #5f5d57;
+	--color-gold-ink: #8a6d00;
+	--color-corp-blue-deep: #005c8f;
+	--color-accent-soft: #4da3ff;
+
 	--font-family-sans: "Vista Sans", system-ui, sans-serif;
+	--font-serif: "Libertinus Serif", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+:root {
+	--ui-scale: 1;
+}
+
+html {
+	zoom: var(--ui-scale);
 }
 
 html,
 body {
-	height: 100dvh;
+	height: calc(100dvh / var(--ui-scale));
+	background-color: var(--color-paper);
 	overflow: hidden;
+}
+
+.app-shell {
+	height: calc(100dvh / var(--ui-scale));
+}
+
+@supports not (zoom: 1) {
+	html,
+	body,
+	.app-shell {
+		height: 100dvh;
+	}
 }
 
 body {
@@ -64,4 +129,14 @@ h4 {
 p,
 li {
 	text-wrap: pretty;
+}
+
+:focus-visible {
+	outline: 2px solid var(--color-corp-blue);
+	outline-offset: 2px;
+}
+
+::selection {
+	background-color: var(--color-corp-blue);
+	color: #ffffff;
 }

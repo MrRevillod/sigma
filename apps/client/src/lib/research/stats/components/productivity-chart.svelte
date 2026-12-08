@@ -20,7 +20,7 @@
 		return [
 			{
 				key: "total",
-				color: "#1F2937",
+				color: "#1A1A1A",
 				label: "Total",
 			},
 			{
@@ -30,7 +30,7 @@
 			},
 			{
 				key: "scopus",
-				color: "#C9A500",
+				color: "#8A6D00",
 				label: "Scopus",
 			},
 		].filter((s) => s.key === key)
@@ -103,15 +103,15 @@
 
 {#if isPending}
 	<div class="flex items-center justify-center py-16">
-		<Loader class="size-6 animate-spin text-corp-gray" />
+		<Loader class="size-6 animate-spin text-muted" />
 	</div>
 {:else if isError || !data}
 	<div class="flex flex-col items-center justify-center py-16 text-center">
 		<CircleAlert class="size-8 text-red-500" />
-		<p class="mt-3 text-sm text-corp-gray">Error al cargar la productividad.</p>
+		<p class="mt-3 text-sm text-muted">Error al cargar la productividad.</p>
 	</div>
 {:else if allYears.length === 0}
-	<p class="py-8 text-center text-sm text-corp-gray">Sin datos para mostrar.</p>
+	<p class="py-8 text-center text-sm text-muted">Sin datos para mostrar.</p>
 {:else}
 	<LineChart
 		data={wideData}
@@ -126,8 +126,19 @@
 		legend={false}
 		points={true}
 		props={{
-			xAxis: { ticks: allYears.length, format: (d: number) => String(d) },
-			yAxis: { ticks: yTicks, format: yTickFmt },
+			xAxis: {
+				ticks: allYears.length,
+				format: (d: number) => String(d),
+				stroke: "#E7E5E0",
+				fill: "#5F5D57",
+			},
+			yAxis: {
+				ticks: yTicks,
+				format: yTickFmt,
+				stroke: "#E7E5E0",
+				fill: "#5F5D57",
+				grid: { stroke: "#E7E5E0", strokeWidth: 1 },
+			},
 		}}
 	>
 		{#snippet tooltip()}
@@ -145,7 +156,7 @@
 									<span class="my-0.5 w-7 grow border-t border-current"></span>
 									<span>{jceFmt} JCE</span>
 								</span>
-								<span class="text-corp-gray">
+								<span class="text-muted">
 									= {valueFmt(row[s.key])} publicaciones por JCE
 								</span>
 							</span>
@@ -166,8 +177,7 @@
 		border-bottom: none;
 		margin-bottom: 0;
 		padding-bottom: 0;
-		border-top: 1px solid
-			color-mix(in oklab, var(--color-surface-content, currentColor) 20%, transparent);
+		border-top: 1px solid #e7e5e0;
 		margin-top: 8px;
 		padding-top: 4px;
 	}

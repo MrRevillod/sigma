@@ -8,7 +8,9 @@
 	import type { AuthorDraft, AutoGrowField } from "$works/types"
 
 	import { academicService } from "$academics/service"
-	import Select from "$shared/components/ui/select.svelte"
+	import Badge from "$shared/components/ui/badge.svelte"
+	import Button from "$shared/components/ui/button.svelte"
+	import Select from "$shared/components/ui/form/select.svelte"
 	import TextInput from "$shared/components/ui/form/text-input.svelte"
 	import { FullName } from "$shared/value-objects/full-name.value"
 
@@ -209,13 +211,15 @@
 </script>
 
 {#snippet autoGrowText(field: AutoGrowField, label: string)}
-	<div class="space-y-1">
-		<span class="block text-xs font-medium text-corp-gray">{label}</span>
+	<div class="space-y-1.5">
+		<span class="block text-[11px] font-medium tracking-[0.14em] uppercase text-muted">
+			{label}
+		</span>
 		<textarea
 			{...field.props}
 			value={field.input ?? ""}
 			rows={1}
-			class="field-sizing-content w-full resize-none rounded-lg border border-corp-gray/20 bg-white px-3 py-2 text-sm leading-6 text-[#1A1A1A] outline-none transition-colors placeholder:text-corp-gray/50 focus:border-corp-blue/50"
+			class="field-sizing-content w-full resize-none rounded-sm border border-line bg-paper px-3 py-2 text-sm leading-6 text-ink outline-none transition-colors placeholder:text-muted focus:border-corp-blue focus:ring-2 focus:ring-corp-blue/10"
 		></textarea>
 		{#if field.errors}
 			<p class="text-xs text-red-500">{field.errors[0]}</p>
@@ -248,21 +252,14 @@
 				<section>
 					<Field of={form} path={["publicationYear"]}>
 						{#snippet children(field)}
-							<div class="space-y-1">
-								<span class="block text-xs font-medium text-corp-gray"
-									>Año de publicación</span
-								>
-								<Select
-									items={yearItems}
-									value={field.input ?? ""}
-									onValueChange={(v) => field.onInput(v || null)}
-									placeholder="Seleccionar"
-									class="w-full"
-								/>
-								{#if field.errors}
-									<p class="text-xs text-red-500">{field.errors[0]}</p>
-								{/if}
-							</div>
+							<Select
+								{...field.props}
+								label="Año de publicación"
+								placeholder="Seleccionar"
+								options={yearItems}
+								input={field.input ?? ""}
+								errors={field.errors}
+							/>
 						{/snippet}
 					</Field>
 				</section>
@@ -284,21 +281,14 @@
 				<section>
 					<Field of={form} path={["researchLineId"]}>
 						{#snippet children(field)}
-							<div class="space-y-1">
-								<span class="block text-xs font-medium text-corp-gray"
-									>Línea de investigación</span
-								>
-								<Select
-									items={researchLineItems}
-									value={field.input ?? ""}
-									onValueChange={(v) => field.onInput(v || null)}
-									placeholder="Seleccionar"
-									class="w-full"
-								/>
-								{#if field.errors}
-									<p class="text-xs text-red-500">{field.errors[0]}</p>
-								{/if}
-							</div>
+							<Select
+								{...field.props}
+								label="Línea de investigación"
+								placeholder="Seleccionar"
+								options={researchLineItems}
+								input={field.input ?? ""}
+								errors={field.errors}
+							/>
 						{/snippet}
 					</Field>
 				</section>
@@ -306,39 +296,37 @@
 				<section>
 					<Field of={form} path={["journalKind"]}>
 						{#snippet children(field)}
-							<div class="space-y-1">
-								<span class="block text-xs font-medium text-corp-gray"
-									>Indexación</span
-								>
-								<Select
-									items={journalKindItems}
-									value={field.input ?? ""}
-									onValueChange={(v) => field.onInput(parseJournalKind(v))}
-									placeholder="Seleccionar"
-									class="w-full"
-								/>
-								<p class="text-[11px] text-corp-gray">
-									Forzar WoS/Scopus o volver a la indexación automática del ISSN.
-								</p>
-								{#if field.errors}
-									<p class="text-xs text-red-500">{field.errors[0]}</p>
-								{/if}
-							</div>
+							<Select
+								{...field.props}
+								label="Indexación"
+								placeholder="Automática (ISSN)"
+								options={journalKindItems}
+								input={field.input ?? ""}
+								errors={field.errors}
+								oninput={(event) =>
+									field.onInput(parseJournalKind(event.currentTarget.value))}
+							/>
+							<p class="mt-1.5 text-[11px] text-muted">
+								Forzar WoS/Scopus o volver a la indexación automática del ISSN.
+							</p>
 						{/snippet}
 					</Field>
 				</section>
 
 				<section class="space-y-2">
-					<span class="block text-xs font-medium text-corp-gray">Estado</span>
+					<span
+						class="block text-[11px] font-medium tracking-[0.14em] uppercase text-muted"
+						>Estado</span
+					>
 					<div class="flex w-full items-center justify-between">
 						<Field of={form} path={["isAccepted"]}>
 							{#snippet children(field)}
-								<label class="flex items-center gap-2 text-sm">
+								<label class="flex items-center gap-2 text-sm text-ink">
 									<input
 										type="checkbox"
 										{...field.props}
 										checked={field.input ?? false}
-										class="size-4 rounded border-corp-gray/30 text-corp-blue focus:ring-corp-blue/30"
+										class="size-4 rounded-sm border-line text-corp-blue focus:ring-corp-blue/30"
 									/>
 									Aceptado
 								</label>
@@ -347,12 +335,12 @@
 
 						<Field of={form} path={["isPublished"]}>
 							{#snippet children(field)}
-								<label class="flex items-center gap-2 text-sm">
+								<label class="flex items-center gap-2 text-sm text-ink">
 									<input
 										type="checkbox"
 										{...field.props}
 										checked={field.input ?? false}
-										class="size-4 rounded border-corp-gray/30 text-corp-blue focus:ring-corp-blue/30"
+										class="size-4 rounded-sm border-line text-corp-blue focus:ring-corp-blue/30"
 									/>
 									Publicado
 								</label>
@@ -366,16 +354,16 @@
 		{#if authorships.length > 0}
 			<section>
 				<div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-					<p class="text-xs font-semibold tracking-widest uppercase text-corp-blue">
+					<p class="text-[11px] font-medium tracking-[0.14em] uppercase text-muted">
 						Autores
 					</p>
-					<p class="text-[11px] text-corp-gray">
+					<p class="text-[11px] text-muted">
 						Solo un autor puede ser el correspondiente.
 					</p>
 				</div>
-				<div class="grid items-start gap-4 sm:grid-cols-2">
+				<div class="grid items-start gap-x-8 sm:grid-cols-2">
 					{#each authorDrafts as draft, index (draft.orcid)}
-						<div class="min-w-0 rounded-lg border border-corp-gray/10 p-4">
+						<div class="min-w-0 border-t border-line py-4">
 							<label
 								class="flex cursor-pointer items-center gap-3"
 								title="Marcar como autor correspondiente"
@@ -387,28 +375,22 @@
 									bind:group={selectedCorrespondingOrcid}
 									class="size-4 text-corp-blue focus:ring-corp-blue/30"
 								/>
-								<span class="min-w-0 flex-1 text-sm font-medium text-[#1A1A1A]">
+								<span class="min-w-0 flex-1 truncate text-sm font-medium text-ink">
 									{FullName.fromFullString(draft.name)}
 								</span>
 								{#if draft.isExternal}
-									<span
-										class="shrink-0 rounded-full bg-corp-gray/10 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-corp-gray uppercase"
-									>
-										Externo
-									</span>
+									<Badge variant="default">Externo</Badge>
 								{/if}
 							</label>
 
-							<div class="mt-4">
+							<div class="mt-3">
 								<p
-									class="mb-1 text-[11px] font-semibold uppercase tracking-wide text-corp-gray"
+									class="mb-1.5 text-[11px] font-medium tracking-[0.14em] uppercase text-muted"
 								>
 									Afiliaciones
 								</p>
 								{#if draft.affiliations.length === 0}
-									<p class="text-xs text-corp-gray">
-										Sin afiliaciones registradas.
-									</p>
+									<p class="text-xs text-muted">Sin afiliaciones registradas.</p>
 								{:else}
 									<ul class="space-y-2">
 										{#each draft.affiliations as _, affIndex (affIndex)}
@@ -416,17 +398,19 @@
 												<input
 													type="text"
 													bind:value={draft.affiliations[affIndex]}
-													class="min-w-0 flex-1 rounded-lg border border-corp-gray/25 bg-white px-2.5 py-1.5 text-xs text-[#1A1A1A] focus:border-corp-blue focus:outline-none"
+													class="min-w-0 flex-1 rounded-sm border border-line bg-paper px-2.5 py-1.5 text-xs text-ink focus:border-corp-blue focus:ring-2 focus:ring-corp-blue/10 focus:outline-none"
 												/>
-												<button
+												<Button
+													variant="ghost"
+													size="icon"
 													type="button"
 													title="Quitar afiliación"
-													class="flex size-8 shrink-0 items-center justify-center rounded-md text-corp-gray transition-colors hover:bg-red-50 hover:text-red-600"
+													class="size-8 shrink-0 text-muted hover:text-red-600"
 													onclick={() =>
 														removeAffiliation(index, affIndex)}
 												>
 													<X class="size-3.5" />
-												</button>
+												</Button>
 											</li>
 										{/each}
 									</ul>
@@ -436,7 +420,7 @@
 										type="text"
 										bind:value={draft.draftAffiliation}
 										placeholder="Nueva afiliación"
-										class="min-w-0 flex-1 rounded-lg border border-corp-gray/25 bg-white px-2.5 py-1.5 text-sm text-[#1A1A1A] placeholder:text-corp-gray/70 focus:border-corp-blue focus:outline-none"
+										class="min-w-0 flex-1 rounded-sm border border-line bg-paper px-2.5 py-1.5 text-sm text-ink placeholder:text-muted focus:border-corp-blue focus:ring-2 focus:ring-corp-blue/10 focus:outline-none"
 										onkeydown={(e) => {
 											if (e.key === "Enter") {
 												e.preventDefault()
@@ -444,14 +428,16 @@
 											}
 										}}
 									/>
-									<button
+									<Button
+										variant="secondary"
+										size="icon"
 										type="button"
 										title="Añadir afiliación"
-										class="flex size-8 shrink-0 items-center justify-center rounded-lg border border-corp-gray/20 text-corp-blue transition-colors hover:bg-corp-blue/5"
+										class="shrink-0 text-corp-blue"
 										onclick={() => addAffiliation(index)}
 									>
 										<Plus class="size-3.5" />
-									</button>
+									</Button>
 								</div>
 							</div>
 						</div>

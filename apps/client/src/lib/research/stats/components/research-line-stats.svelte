@@ -31,14 +31,14 @@
 {/snippet}
 
 <div class="space-y-4">
-	<div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+	<div class="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
 		<StatCard label="Total publicaciones" value={data.totalWorks} />
 		<StatCard label="WoS" value={data.wosCount} variant="blue" />
 		<StatCard label="Scopus" value={data.scopusCount} variant="gold" />
 		<StatCard label="Sin indexar" value={unindexed} variant="muted" />
 	</div>
 
-	<div class="overflow-hidden rounded-xl border border-corp-gray/20 bg-white">
+	<div>
 		<StatsSection
 			title="Tendencia anual de publicaciones"
 			icon={ChartBar}
@@ -60,7 +60,7 @@
 		>
 			<div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-[320px_1fr]">
 				<div class="w-full">
-					<h2 class="mb-4 text-sm font-semibold tracking-wide uppercase text-corp-blue">
+					<h2 class="mb-4 text-[11px] font-medium tracking-[0.14em] uppercase text-muted">
 						Por departamento
 					</h2>
 					<BarsList data={data.byDepartment} />

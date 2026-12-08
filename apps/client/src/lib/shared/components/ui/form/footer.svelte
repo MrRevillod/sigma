@@ -12,7 +12,7 @@
 	let { onCancel, submitLabel = "Guardar", isPending = false, children }: Props = $props()
 </script>
 
-<div class="flex items-center justify-end gap-2 border-t border-corp-gray/20 pt-4 mt-4">
+<div class="flex items-center justify-end gap-2 border-t border-line pt-4 mt-4">
 	{#if children}
 		{@render children()}
 	{/if}

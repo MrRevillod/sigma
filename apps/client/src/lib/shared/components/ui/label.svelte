@@ -12,7 +12,7 @@
 </script>
 
 <label
-	class="text-xs font-medium tracking-wide uppercase text-corp-gray {className}"
+	class="text-[11px] font-medium tracking-[0.14em] uppercase text-muted {className}"
 	{...restProps}
 >
 	{@render children?.()}
