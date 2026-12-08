@@ -45,7 +45,14 @@
 			"tab_size": 4
 		},
 		"TOML": {
-			"formatter": "language_server",
+			"formatter": {
+				"language_server": {
+					"name": "tombi",
+				},
+			},
+			"language_servers": [
+				"tombi"
+			]
 		},
 		"Svelte": {
 			"formatter": "prettier",
@@ -55,14 +62,15 @@
 	"lsp": {
 		"rust-analyzer": {
 			"initialization_options": {
-				"cargo": {
-					"features": "all",
-				},
 				"procMacro": {
 					"enable": true,
 				},
 				"diagnostics": {
 					"enable": true,
+				},
+				"cargo": {
+					"allTargets": false,
+					"features": "all"
 				},
 			},
 		},

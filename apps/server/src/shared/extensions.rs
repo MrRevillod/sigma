@@ -8,6 +8,6 @@ pub trait RequestExt {
 
 impl RequestExt for Request {
 	fn claims(&self) -> Option<&SessionClaims> {
-		self.extensions.get::<SessionClaims>()
+		self.extensions().get::<SessionClaims>()
 	}
 }

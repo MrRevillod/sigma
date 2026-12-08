@@ -11,9 +11,11 @@ use crate::research::*;
 use crate::shared::*;
 use crate::university::*;
 
-use serde_json::{Value, json};
 use std::sync::Arc;
-use sword::{events::EventPublisher, prelude::*};
+
+use serde_json::{Value, json};
+use sword::events::*;
+use sword::prelude::*;
 
 #[injectable]
 pub struct AcademicsService {
@@ -23,7 +25,7 @@ pub struct AcademicsService {
 	work_positions: Arc<AcademicWorkPositionsRepository>,
 	countries: Arc<CountriesRepository>,
 	category_options: Arc<AcademicCategoryOptionsRepository>,
-	events: Arc<EventPublisher>,
+	events: Arc<MemoryEventPublisher>,
 
 	auth_config: AuthConfig,
 	jwt_service: Arc<JsonWebTokenService>,
@@ -317,7 +319,8 @@ impl AcademicsService {
 				academic_email: academic.email.clone(),
 				form_url,
 			})
-			.await;
+			.await
+			.ok();
 
 		self.find_view_by_id(&academic.id).await
 	}
@@ -337,7 +340,8 @@ impl AcademicsService {
 				academic_email: academic.email.clone(),
 				codes: codes.into_iter().map(|c| c.code).collect(),
 			})
-			.await;
+			.await
+			.ok();
 
 		self.find_view_by_id(id).await
 	}
@@ -358,7 +362,8 @@ impl AcademicsService {
 					academic_email: academic.email.clone(),
 					codes: codes.into_iter().map(|c| c.code).collect(),
 				})
-				.await;
+				.await
+				.ok();
 
 			sent += 1;
 		}

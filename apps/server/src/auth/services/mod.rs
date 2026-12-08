@@ -9,7 +9,7 @@ use crate::{auth::*, shared::*};
 use chrono::{DateTime, Duration, Utc};
 use sha2::{Digest, Sha256};
 use std::sync::Arc;
-use sword::events::EventPublisher;
+use sword::events::{EventPublish, MemoryEventPublisher};
 use sword::prelude::*;
 
 #[injectable]
@@ -19,7 +19,7 @@ pub struct AuthService {
 	jwt_service: Arc<JsonWebTokenService>,
 	sessions: Arc<SessionRepository>,
 	hasher: Arc<Hasher>,
-	events: Arc<EventPublisher>,
+	events: Arc<MemoryEventPublisher>,
 }
 
 impl AuthService {
@@ -127,7 +127,8 @@ impl AuthService {
 				reset_url,
 				expires_minutes: self.config.reset_exp_minutes,
 			})
-			.await;
+			.await
+			.ok();
 
 		Ok(())
 	}

@@ -4,7 +4,7 @@ use crate::research::*;
 use crate::shared::RequestExt;
 
 use std::sync::Arc;
-use sword::events::EventPublisher;
+use sword::events::{EventPublish, MemoryEventPublisher};
 use sword::prelude::*;
 use sword::web::*;
 use uuid::Uuid;
@@ -13,7 +13,7 @@ use uuid::Uuid;
 pub struct WorksController {
 	works: Arc<WorksService>,
 	works_import: Arc<WorksImportService>,
-	events: Arc<EventPublisher>,
+	events: Arc<MemoryEventPublisher>,
 	users_repo: Arc<UsersRepository>,
 }
 
@@ -39,7 +39,8 @@ impl WorksController {
 			.publish(SyncWorksRequest {
 				user_email: user.email,
 			})
-			.await;
+			.await
+			.ok();
 
 		Ok(JsonResponse::Accepted().message("Sincronización iniciada"))
 	}

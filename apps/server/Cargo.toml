@@ -23,48 +23,47 @@ path = "bin/research-lines-seeder/main.rs"
 tokio = { version = "1.52.3", features = ["full"] }
 
 sword = {
-	version = "0.4.0",
-	features = [
-	    "web",
-	    "validation-validator",
-	    "web-multipart",
-	    "web-swagger-ui",
-	    "events-in-memory"
-	]
+    version = "0.7.0",
+    features = [
+        "events-memory",
+        "web",
+        "web-cors",
+        "web-multipart",
+        "web-swagger-ui",
+        "web-validator"
+    ]
 }
 
-sword-layers = {
-	version = "0.4.0",
-	features = ["cors"]
+sqlx = {
+    version = "0.8.6",
+    features = [
+        "chrono",
+        "macros",
+        "postgres",
+        "runtime-tokio",
+        "uuid",
+    ]
 }
 
-sqlx = { version = "0.8.6", features = [
-    "chrono",
-    "macros",
-    "postgres",
-    "runtime-tokio",
-    "uuid",
-] }
-
-time = "0.3.47"
 csv = "1.3"
-tracing = "0.1.44"
+time = "0.3.47"
 tower-http = { version = "0.6.8", features = ["trace", "tracing"] }
+tracing = "0.1.44"
 
-thiserror = "2.0.17"
-uuid = { version = "1.19.0", features = ["serde", "v4"] }
-chrono = { version = "0.4.42", features = ["serde"] }
-jsonwebtoken = { version = "10.2.0", features = ["rust_crypto"] }
-serde = { version = "1.0.228", features = ["derive"] }
-serde_json = "1.0.149"
-validator = { version = "0.21.0", features = ["derive"] }
 bcrypt = "0.19.2"
 bon = "3.9.3"
-sha2 = "0.11.0"
-regex = "1.12.4"
-papers-openalex = "0.3.1"
-orcid = "0.2"
+chrono = { version = "0.4.42", features = ["serde"] }
 html-escape = "0.2.14"
+jsonwebtoken = { version = "10.2.0", features = ["rust_crypto"] }
 lettre = { version = "0.11.19", features = ["tokio1", "tokio1-native-tls"] }
-zip = "2"
+orcid = "0.2"
+papers-openalex = "0.3.1"
+regex = "1.12.4"
 reqwest = { version = "0.12.23", features = ["stream"] }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.149"
+sha2 = "0.11.0"
+thiserror = "2.0.17"
+uuid = { version = "1.19.0", features = ["serde", "v4"] }
+validator = { version = "0.21.0", features = ["derive"] }
+zip = "2"

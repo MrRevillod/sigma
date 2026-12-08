@@ -1,21 +1,21 @@
-use crate::research::{SyncSummary, SyncWorksRequest, WorksImportService};
-use crate::shared::{Mail, Mailer, TemplateRenderer};
-
 use std::collections::HashMap;
 use std::sync::Arc;
 
 use sword::events::*;
 use sword::prelude::*;
 
-#[controller(kind = Controller::EventHandler, source = EventSource::Memory)]
+use crate::research::{SyncSummary, SyncWorksRequest, WorksImportService};
+use crate::shared::{Mail, Mailer, TemplateRenderer};
+
+#[controller(kind = Controller::Events, transport = EventTransport::Memory)]
 pub struct WorksEventsController {
 	mailer: Arc<Mailer>,
 	works_import: Arc<WorksImportService>,
 }
 
 impl WorksEventsController {
-	#[handle("works.sync-requested")]
-	async fn handle_sync_requested(&self, event: SyncWorksRequest) -> EventHandlerResult<()> {
+	#[subscribe(key = "works.sync-requested")]
+	async fn handle_sync_requested(&self, event: &SyncWorksRequest) -> EventHandlerResult<()> {
 		tracing::info!("processing sync-requested event for {}", event.user_email);
 		let result = self.works_import.sync_all_academics().await;
 
@@ -84,7 +84,7 @@ impl WorksEventsController {
 				let html = TemplateRenderer::render("sync-results", &context);
 
 				let mail = Mail::builder()
-					.to(event.user_email)
+					.to(event.user_email.clone())
 					.subject(subject.into())
 					.html(html)
 					.build();
@@ -95,7 +95,7 @@ impl WorksEventsController {
 				tracing::error!("sync failed: {e}");
 				let html = format!("<p>La sincronización falló: {e}</p>");
 				let mail = Mail::builder()
-					.to(event.user_email)
+					.to(event.user_email.clone())
 					.subject("Error en sincronización de publicaciones".into())
 					.html(html)
 					.build();

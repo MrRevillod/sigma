@@ -1,28 +1,29 @@
-use crate::academic::{SendEditCodesEvent, UpdateAcademicFormEvent};
-use crate::shared::*;
-
 use std::collections::HashMap;
 use std::sync::Arc;
+
 use sword::events::*;
 use sword::prelude::*;
 
-#[controller(kind = Controller::EventHandler, source = EventSource::Memory)]
+use crate::academic::{SendEditCodesEvent, UpdateAcademicFormEvent};
+use crate::shared::*;
+
+#[controller(kind = Controller::Events, transport = EventTransport::Memory)]
 pub struct AcademicEventsController {
 	mailer: Arc<Mailer>,
 }
 
 impl AcademicEventsController {
-	#[handle("academic.events.update-academic-form")]
-	async fn update_academic_form(&self, e: UpdateAcademicFormEvent) -> EventHandlerResult<()> {
+	#[subscribe(key = "academic.events.update-academic-form")]
+	async fn update_academic_form(&self, e: &UpdateAcademicFormEvent) -> EventHandlerResult<()> {
 		let template_variables = HashMap::from([
-			("ACADEMIC_NAME".to_string(), e.academic_name),
-			("FORM_URL".to_string(), e.form_url),
+			("ACADEMIC_NAME".to_string(), e.academic_name.clone()),
+			("FORM_URL".to_string(), e.form_url.clone()),
 		]);
 
 		let template = TemplateRenderer::render("academic-updater-form", &template_variables);
 
 		let mail = Mail::builder()
-			.to(e.academic_email)
+			.to(e.academic_email.clone())
 			.subject("Solicitud de actualización de perfil académico".into())
 			.html(template)
 			.build();
@@ -32,8 +33,8 @@ impl AcademicEventsController {
 		Ok(())
 	}
 
-	#[handle("academic.events.send-edit-codes")]
-	async fn send_edit_codes(&self, e: SendEditCodesEvent) -> EventHandlerResult<()> {
+	#[subscribe(key = "academic.events.send-edit-codes")]
+	async fn send_edit_codes(&self, e: &SendEditCodesEvent) -> EventHandlerResult<()> {
 		let codes_html = e
 			.codes
 			.iter()
@@ -46,14 +47,14 @@ impl AcademicEventsController {
 			.join("");
 
 		let template_variables = HashMap::from([
-			("ACADEMIC_NAME".to_string(), e.academic_name),
+			("ACADEMIC_NAME".to_string(), e.academic_name.clone()),
 			("CODES".to_string(), codes_html),
 		]);
 
 		let template = TemplateRenderer::render("academic-edit-codes", &template_variables);
 
 		let mail = Mail::builder()
-			.to(e.academic_email)
+			.to(e.academic_email.clone())
 			.subject("Códigos de autorización para edición de perfil".into())
 			.html(template)
 			.build();

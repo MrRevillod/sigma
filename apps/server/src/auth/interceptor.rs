@@ -66,7 +66,7 @@ impl OnRequest for SessionCheck {
 			"SessionCheck accepted"
 		);
 
-		req.extensions.insert(claims);
+		req.extensions_mut().insert(claims);
 		req.next().await
 	}
 }

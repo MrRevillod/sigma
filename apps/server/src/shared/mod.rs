@@ -3,7 +3,6 @@ mod errors;
 mod extensions;
 mod id;
 mod jsonwebtoken;
-mod logger;
 mod mailer;
 mod seeder;
 
@@ -27,7 +26,6 @@ pub use errors::*;
 pub use extensions::*;
 pub use id::{Entity, Id};
 pub use jsonwebtoken::JsonWebTokenService;
-pub use logger::LoggerLayer;
 pub use mailer::*;
 pub use value_objects::CLf64;
 pub use value_objects::Country;

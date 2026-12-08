@@ -1,14 +1,15 @@
-use crate::academic::*;
-use crate::auth::SessionCheck;
-use crate::research::{SyncResultView, WorkId};
-
 use std::env::temp_dir;
 use std::sync::Arc;
+
 use sword::prelude::*;
 use sword::web::*;
 use uuid::Uuid;
 
-#[controller(kind = ControllerKind::Web, path = "/academics")]
+use crate::academic::*;
+use crate::auth::SessionCheck;
+use crate::research::{SyncResultView, WorkId};
+
+#[controller(kind = Controller::Web, path = "/academics")]
 pub struct AcademicsController {
 	academics: Arc<AcademicsService>,
 	imports: Arc<ImportsService>,
@@ -194,6 +195,7 @@ impl AcademicsController {
 		let work_id = req.param::<WorkId>("id")?;
 		let orcid = req.param::<String>("orcid")?;
 		let input = req.body_validator::<AffiliationsByTokenDto>()?;
+
 		self.academics
 			.update_authorship_affiliations_by_token(
 				&input.token,
